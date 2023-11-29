@@ -11,7 +11,7 @@
 
 **Request Parameters**
 
-월간 승리요정 페이지의 승리요정 1~5등 / 패배요정 1~5등 조회하는 API입니다.
+월간 승리요정 페이지의 승리요정/패배요정 리스트를 조회하는 API입니다.
 
 |Filed|Type|Description|
 |-|-|-|
