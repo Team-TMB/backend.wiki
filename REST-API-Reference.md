@@ -5,9 +5,9 @@
 ### 월간 승리요정 😇
 | Members             | Descriptions                                     |
 |---------------------|--------------------------------------------------|
-| **GET** /statistics | [월간 승리요정 리스트 조회](#월간 승리요정 리스트 조회-get-statistics) |
-|**POST** /statistics/reply|[월간 승리요정 댓글 작성](#월간 승리요정 댓글 작성-post-statistics/reply) |
-|**POST** /statistics/reply-favorite|[월간 승리요정 댓글 좋아요](#월간 승리요정 댓글 좋아요-post-statistics/reply-favorite)|
+| **GET** /statistics | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics) |
+|**POST** /statistics/reply|[월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statistics/reply) |
+|**POST** /statistics/reply-favorite|[월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statistics/reply-favorite)|
 ***
 ### 월간 승리요정 리스트 조회 GET statistics
 
