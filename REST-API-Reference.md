@@ -6,6 +6,7 @@
 | Members             | Descriptions                                     |
 |---------------------|--------------------------------------------------|
 | **GET** /statistics | [월간 승리요정 리스트 조회](#월간 승리요정 리스트 조회-get-statistics) |
+|**POST** /statistics/reply|[월간 승리요정 댓글 작성](#월간 승리요정 댓글 작성-post-statistics/reply) |
 ***
 ### 월간 승리요정 리스트 조회 GET statistics
 
@@ -68,5 +69,35 @@ GET /statistics
      ]
    },
   ]
+}
+```
+
+### 월간 승리요정 댓글 작성 POST statistics/reply
+
+**Request Parameters**
+
+월간 승리요정 페이지의 댓글을 작성하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|comment|String|댓글 내용|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|-|-|-|
+
+**성공 예제**
+
+```json
+POST /statistics/reply
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
 }
 ```
