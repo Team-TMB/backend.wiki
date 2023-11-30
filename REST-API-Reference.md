@@ -7,6 +7,7 @@
 |---------------------|--------------------------------------------------|
 | **GET** /statistics | [월간 승리요정 리스트 조회](#월간 승리요정 리스트 조회-get-statistics) |
 |**POST** /statistics/reply|[월간 승리요정 댓글 작성](#월간 승리요정 댓글 작성-post-statistics/reply) |
+|**POST** /statistics/reply-favorite|[월간 승리요정 댓글 좋아요](#월간 승리요정 댓글 좋아요-post-statistics/reply-favorite)|
 ***
 ### 월간 승리요정 리스트 조회 GET statistics
 
@@ -94,6 +95,36 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ```json
 POST /statistics/reply
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
+### 월간 승리요정 댓글 좋아요 POST statistics/reply-favorite
+
+**Request Parameters**
+
+월간 승리요정 페이지의 댓글에 좋아요 기능 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|commentId|Long|댓글 ID|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|-|-|-|
+
+**성공 예제**
+
+```json
+POST /statistics/reply-favorite/1
 
 {
  "code" : 200,
