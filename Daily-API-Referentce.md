@@ -7,7 +7,7 @@
 ## 오늘의 승부 예측
 |          Clubs                          | Descriptions |
 | :-----------:                           | :-----------: |
-| GET/statistics                          |    [오늘의 승부예측 리스트 조회](#오늘의 승부예측 리스트 조회) |
+| GET/statistics                          |    [오늘의 승부예측 리스트 조회](#오늘의-승부예측-리스트-조회) |
 | POST/statistics/daily-reply             |    [오늘의 승부예측 댓글 작성](#2)    |
 | POST/statistics/daily-reply-favorite    |    [오늘의 승부예측 댓글 좋아요](#3)  |
 | POST/statistics/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
