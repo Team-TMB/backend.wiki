@@ -2,15 +2,156 @@
 - Version : 0.0.1
 
 ## 메인
+### 로그인 🔑
+| Members             | Descriptions                                     |
+|---------------------|--------------------------------------------------|
+| **POST** /login | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! |
+| **GET** /teams | [구단 조회](#구단-조회-get-teams) |
+| **PUT** /profile/team | [구단 선택하기](#구단-선택하기-put-profileteam) |
+| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details) |
+
 ### 월간 승리요정 😇
 | Members             | Descriptions                                     |
 |---------------------|--------------------------------------------------|
 | **GET** /statistics | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics) |
-|**POST** /statistics/reply|[월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply) |
-|**POST** /statistics/reply-favorite|[월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreply-favorite)|
-|**GET** /profile|[월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profile)|
-|**GET** /statistics/week|[지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)|
+| **GET** /statistics/replies | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies) |
+| **POST** /statistics/reply | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply) |
+| **DELETE** /statistics/replies | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid) |
+| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) |
+| **GET** /profiles | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid) |
+| **GET** /statistics/week | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek) |
 ***
+
+### 로그인 POST login
+
+**Request Parameters**
+
+개발 테스트에 필요한 로그인 API입니다. (운영은 소셜 로그인 추후 개발 예정)
+
+|Filed|Type|Description|
+|-|-|-|
+| username | String | ID |
+| password | String | 비밀번호 |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|Authorization|String|응답 헤더에 담깁니다!!|
+
+**성공 예제**
+
+```json
+POST /login
+Authorization Bearer asdasdasdasdasd
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
+### 구단 조회 GET teams
+
+**Request Parameters**
+
+구단 조회하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| teamId | Integer | 팀 ID |
+| teamName | String | 팀 명 |
+| teamImageUrl | String | 팀 로고 url |
+
+**성공 예제**
+
+```json
+GET /teams
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : [
+   {
+     "teamId" : 1,
+     "teamName" : "한화 이글스",
+     "teamImageUrl" : "/teams/asasdasda2311.jpg"
+   },
+     ...
+ ]
+}
+```
+
+### 구단 선택하기 PUT profile/team
+
+**Request Parameters**
+
+최애 구단 선택하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+| teamId | Integer | 팀 ID |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+
+**성공 예제**
+
+```json
+PUT /profile/team
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
+### 프로필 설정하기 PUT profile/details
+
+**Request Parameters**
+
+프로필 이미지, 닉네임, 한마디를 설정하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+| profileImageUrl | String | 프로필 이미지 url |
+| nickname | String | 닉네임 |
+| comment | String | 한마디 |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+
+**성공 예제**
+
+```json
+PUT /profile/details
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
 ### 월간 승리요정 리스트 조회 GET statistics
 
 **Request Parameters**
@@ -27,18 +168,18 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
-| `win_members`     | Array   | 승리요정 목록     |
+| `winMembers`     | Array   | 승리요정 목록     |
 | rank            | Integer | 등 수         |
-| win_fairy_count |Integer|승리요정 횟수|
-| vote_percent    |Integer|적중률|
-| member_id |Integer|사용자 ID|
+| winFairyCount |Integer|승리요정 횟수|
+| votePercent    |Integer|적중률|
+| memberId |Integer|사용자 ID|
 | nickname        | String  | 닉네임         |
 | title           |String|한마디|
-| `lose_members`  |Array|패배요정 목록|
+| `loseMembers`  |Array|패배요정 목록|
 | rank            |Integer|등 수|
-| lose_fairy_count |Integer|패배요정 횟수|
-| vote_percent    |Integer|적중률|
-| member_id |Integer|사용자 ID|
+| loseFairyCount |Integer|패배요정 횟수|
+| votePercent    |Integer|적중률|
+| memberId |Integer|사용자 ID|
 | nickname        |String|닉네임|
 | title           |String|한마디|
 
@@ -50,32 +191,76 @@ GET /statistics
 {
  "code" : 200,
  "message" : "정상적으로 처리되었습니다.",
- "data" : [
-   { 
-      "win_members" : [
-        {
-          "rank" : 1,
-          "win_fairy_count" : 10,
-          "vote_percent" : 75,
-          "member_id" : 13,
-          "nickname" : "테스트유저",
-          "title" : "야호~"
-        },
-        ...
-      ],
-     "lose_members" : [
-       {
-         "rank" : 1,
-         "lost_fairy_count" : 4,
-         "vote_percent" : 100,
-         "member_id" : 25,
-         "nickname" : "직관가면맨날짐",
-         "title" : "ㅜㅜ"
-       },
-       ...
-     ]
-   },
+ "data" : { 
+   "winMembers" : [
+     {
+       "rank" : 1,
+       "winFairyCount" : 10,
+       "votePercent" : 75,
+       "memberId" : 13,
+       "nickname" : "테스트유저",
+       "title" : "야호~"
+     },
+     ...
+   ],
+   "lose_members" : [
+     {
+       "rank" : 1,
+       "lostFairyCount" : 4,
+       "votePercent" : 100,
+       "memberId" : 25,
+       "nickname" : "직관가면맨날짐",
+       "title" : "ㅜㅜ"
+     },
+     ...
+    ]
+  },
   ]
+}
+```
+
+### 월간 승리요정 댓글 조회 GET statistics/replies
+
+**Request Parameters**
+
+월간 승리요정 페이지의 댓글 조회하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+| page | Integer | 페이지 번호 |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| `profile` | Array | 프로필 정보 |
+| profileImageUrl | String | 프로필 이미지 url |
+| nickname | String | 닉네임 |
+| teamName | String | 팀명 |
+| teamImageUrl | String | 팀 로고 url |
+|comment | String | 댓글 |
+| like | Integer | 좋아요 갯수 |
+
+**성공 예제**
+
+```json
+GET /statistics/replies?page=1
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : [
+   "profile" : [
+     "profileImageUrl" : "/profiles/asdasdasdasdasd.jpg",
+     "nickname" : "삼성짱",
+     "teamName" : "삼성 라이온즈",
+     "teamImageUrl" : "/teams/asdasd123sas.jpg"
+   ],
+   "comment" : "언제 이기냐ㅠ",
+   "like" : 30
+ ]
 }
 ```
 
@@ -109,15 +294,15 @@ POST /statistics/reply
 }
 ```
 
-### 월간 승리요정 댓글 좋아요 POST statistics/reply-favorite
+### 월간 승리요정 댓글 삭제 DELETE statistics/replies/{replyId}
 
 **Request Parameters**
 
-월간 승리요정 페이지의 댓글에 좋아요 기능 API입니다.
+월간 승리요정 페이지의 댓글을 작성하는 API입니다.
 
 |Filed|Type|Description|
 |-|-|-|
-|commentId|Long|댓글 ID|
+| replyId | Long | 댓글 ID (Path Variable) |
 
 **Response Parameters**
 
@@ -130,7 +315,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-POST /statistics/reply-favorite/1
+DELETE /statistics/replies/1
 
 {
  "code" : 200,
@@ -138,7 +323,37 @@ POST /statistics/reply-favorite/1
  "data" : []
 }
 ```
-### 월간 승리요정 프로필 조회 GET /profile
+
+### 월간 승리요정 댓글 좋아요 POST statistics/reply/{replyId}/like
+
+**Request Parameters**
+
+월간 승리요정 페이지의 댓글에 좋아요 기능 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|replyId|Long|댓글 ID (Path Variable)|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|-|-|-|
+
+**성공 예제**
+
+```json
+POST /statistics/reply/1/like
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+### 월간 승리요정 프로필 조회 GET profiles/{memberId}
 
 **Request Parameters**
 
@@ -146,7 +361,7 @@ POST /statistics/reply-favorite/1
 
 |Filed|Type|Description|
 |-|-|-|
-|-|-|-|
+| memberId | Long | 회원 ID (Path Variable) |
 
 **Response Parameters**
 
@@ -155,14 +370,14 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
 |nickname|String|닉네임|
-|profile_image_url|String|프로필 이미지 url|
-|win_fairy_count|Integer|승리요정 횟수|
-|lose_fairy_count|Integer|패배요정 횟수|
+|profileImageUrl|String|프로필 이미지 url|
+|winFairyCount|Integer|승리요정 횟수|
+|loseFairyCount|Integer|패배요정 횟수|
 
 **성공 예제**
 
 ```json
-GET /profile/1
+GET /profiles/1
 
 {
  "code" : 200,
@@ -170,15 +385,16 @@ GET /profile/1
  "data" : [
    {
      "nickname" : "내이름은 남도일",
-     "profile_image_url" : "/profile/asd123sdasd.jpg",
-     "win_fairy_count" : 8,
-     "lose_fairy_count" : 1
+     "profileImageUrl" : "/profile/asd123sdasd.jpg",
+     "winFairyCount" : 8,
+     "loseFairyCount" : 1
    }
  ]
 }
 ```
 
 ### 지난 승부예측 조회 GET statistics/week
+(해당 API URL 수정 예정)
 
 **Request Parameters**
 
@@ -195,14 +411,14 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
 |`games`|Array|경기 리스트|
-|match_date|String|경기날짜|
+|matchDate|String|경기날짜|
 |`matches`|Array|경기날짜|
-|home_team|String|홈 팀명|
-|home_score|Integer|홈 팀 스코어|
-|home_vote_per|String|홈 팀 투표율|
-|away_team|String|어웨이 팀명|
-|away_score|Integer|어웨이 팀 스코어|
-|away_vote_per|String|어웨이 팀 투표율|
+|homeTeam|String|홈 팀명|
+|homeScore|Integer|홈 팀 스코어|
+|homeVotePer|String|홈 팀 투표율|
+|awayTeam|String|어웨이 팀명|
+|awayScore|Integer|어웨이 팀 스코어|
+|awayVotePer|String|어웨이 팀 투표율|
 
 **성공 예제**
 
@@ -212,24 +428,25 @@ GET /statistics/week/1
 {
  "code" : 200,
  "message" : "정상적으로 처리되었습니다.",
- "data" : {
-   games : [
-     {
-       match_date : "2023.10.1",
-       matches : [
-         {
-           "home_team" : "기아 타이거즈",
-           "home_score" : 7,
-           "home_vote_per" : "65%",
-           "away_team" : "두산 베어스",
-           "away_score" : 5,
-           "away_vote_per" : "35%"
-         },
+ "data" : [
+  {
+    games : [
+    {
+      matchDate : "2023.10.1",
+      matches : [
+        {
+          "homeTeam" : "기아 타이거즈",
+          "homeScore" : 7,
+          "homeVotePer" : "65%",
+          "awayTeam" : "두산 베어스",
+          "awayScore" : 5,
+          "awayVotePer" : "35%"
+        },
          ...
        ]
      },
      ...
    ]
- }
+  }
 }
 ```
