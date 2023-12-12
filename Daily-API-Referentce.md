@@ -14,7 +14,7 @@
 | POST/status/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
 | POST/status/chat                    |    [채팅방 API](#4)|
 | POST/status/chat/list               |    [채팅방 LIST API](#4)|
-| POST/status/chat/game               |    [채팅방 미니투표 API ](#4)|
+| POST/status/chat/list/game               |    [채팅방 미니투표 API ](#4)|
 ***
 ## 오늘의 승부예측 리스트 조회 GET status
 
