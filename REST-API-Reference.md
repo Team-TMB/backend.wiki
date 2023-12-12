@@ -175,7 +175,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
-| games | Array | 경기 목록 |
+| `games` | Array | 경기 목록 |
 | homeTeam |  | 홈 팀 정보 |
 | teamName | String | 팀 명 |
 | voteRatio | String | 투표율 |
