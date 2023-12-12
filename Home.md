@@ -2,3 +2,4 @@
 
 - [Rules](https://github.com/Team-TMB/backend/wiki/Rules)
 - [REST-API-Reference](https://github.com/Team-TMB/backend/wiki/REST-API-Reference)
+- [Table Schema](https://github.com/Team-TMB/backend/wiki/Table-Schema)
