@@ -128,10 +128,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-***
-
-
-
 ### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/statistics/daily-reply-writer
 
 | Filed | Type | Description |
@@ -166,9 +162,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 }</pre>
 </div>
 </details>
-
-
-***
 
 
 ### 오늘의 승부예측 댓글 좋아요 POST/statistics/daily-reply-favorite   
@@ -208,10 +201,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 }</pre>
 </div>
 </details>
-
-
-***
-
 
 ### 오늘의 승부예측 댓글 신고하기 POST/statistics/daily-reply-declaration 
 
