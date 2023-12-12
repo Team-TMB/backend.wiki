@@ -7,16 +7,16 @@
 ## 오늘의 승부 예측
 |          Clubs                          | Descriptions |
 | :-----------:                           | :-----------: |
-| GET/statistics                          |    [오늘의 승부예측 리스트 조회](#daily-kbo) |
-| POST/statistics/daily-reply             |    [오늘의 승부예측 댓글 조회](#2)    |
-| POST/statistics/daily-reply-writer      |    [오늘의 승부예측 댓글 작성](#2)    |
-| POST/statistics/daily-reply-favorite    |    [오늘의 승부예측 댓글 좋아요](#3)  |
-| POST/statistics/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
-| POST/statistics/chat                    |    [채팅방 API](#4)|
-| POST/statistics/chat/list               |    [채팅방 LIST API](#4)|
-| POST/statistics/chat/game               |    [채팅방 미니투표 API ](#4)|
+| GET/status                  |    [오늘의 승부예측 리스트 조회](#daily-kbo) |
+| POST/status/daily-reply             |    [오늘의 승부예측 댓글 조회](#2)    |
+| POST/status/daily-reply-writer      |    [오늘의 승부예측 댓글 작성](#2)    |
+| POST/status/daily-reply-favorite    |    [오늘의 승부예측 댓글 좋아요](#3)  |
+| POST/status/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
+| POST/status/chat                    |    [채팅방 API](#4)|
+| POST/status/chat/list               |    [채팅방 LIST API](#4)|
+| POST/status/chat/game               |    [채팅방 미니투표 API ](#4)|
 ***
-## 오늘의 승부예측 리스트 조회 GET statistics
+## 오늘의 승부예측 리스트 조회 GET status
 
 **Request Parameters**
 
@@ -52,7 +52,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 <summary>성공 예제 확인하기</summary>
 <div markdown="1">
 
-<pre><span class="pl-ii">GET /statistics</span>
+<pre><span class="pl-ii">GET /status</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -86,11 +86,11 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ***
 
-## 오늘의 승부예측 댓글 POST statistics
+## 오늘의 승부예측 댓글 POST status
 **Request Parameters**
 
 
-### 오늘의 승부예측 페이지의 승부예측 댓글 조회 POST/statistics/daily-reply
+### 오늘의 승부예측 페이지의 승부예측 댓글 조회 POST/status/daily-reply
 | Filed | Type | Description |
 | :--- | :---| :---|
 | -     |-    | -  |
@@ -106,7 +106,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    title_club|  String  | 댓글 작성자 팀명  |
 |    like_count|  Integer| 좋아요 COUNT   |
 
-<pre><span class="pl-ii">POST/statistics/daily-reply</span>
+<pre><span class="pl-ii">POST/status/daily-reply</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -128,7 +128,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/statistics/daily-reply-writer
+### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/status/daily-reply-writer
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -143,7 +143,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    id|  String  | 아이디   |
 |    content|  String  | 댓글 내용   |
 
-<pre><span class="pl-ii">POST/statistics/daily-reply-writer</span>
+<pre><span class="pl-ii">POST/status/daily-reply-writer</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -164,7 +164,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </details>
 
 
-### 오늘의 승부예측 댓글 좋아요 POST/statistics/daily-reply-favorite   
+### 오늘의 승부예측 댓글 좋아요 POST/status/daily-reply-favorite   
 
 
 | Filed | Type | Description |
@@ -181,7 +181,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    content|  String  | 댓글 내용   |
 |    board_Count|  Integer| 댓글 좋아요 갯수   |
 
-<pre><span class="pl-ii">POST/statistics/daily-reply-favorite</span>
+<pre><span class="pl-ii">POST/status/daily-reply-favorite</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -202,7 +202,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-### 오늘의 승부예측 댓글 신고하기 POST/statistics/daily-reply-declaration 
+### 오늘의 승부예측 댓글 신고하기 POST/status/daily-reply-declaration 
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -219,7 +219,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    name|  String  |신고하는 사람   |
 |    content|  String  | 댓글 내용   |
 
-<pre><span class="pl-ii">POST/statistics/daily-reply-declaration</span>
+<pre><span class="pl-ii">POST/status/daily-reply-declaration</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -244,10 +244,10 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ***
 
-## 채팅 API POST statistics
+## 채팅 API POST status
 **Request Parameters**
 
-### 채팅방 API  POST/statistics/chat
+### 채팅방 API  POST/status/chat
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -264,7 +264,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    team_color |  String  |팀명 컬러|
 |    content|  String  | 채팅 내용|
 
-<pre><span class="pl-ii">POST/statistics/chat</span>
+<pre><span class="pl-ii">POST/status/chat</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
@@ -285,7 +285,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-### 채팅방 LIST API  POST/statistics/chat/list
+### 채팅방 LIST API  POST/status/chat/list
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -302,7 +302,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    awayteam|  String  | 어웨이팀명|
 
 
-<pre><span class="pl-ii">POST/statistics/chat/list</span>
+<pre><span class="pl-ii">POST/status/chat/list</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
@@ -322,7 +322,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </details>
 
 
-### 채팅방 미니투표 API  POST/statistics/chat/game
+### 채팅방 미니투표 API  POST/status/chat/list/game
 
 
 | Filed | Type | Description |
@@ -345,7 +345,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 
-<pre><span class="pl-ii">POST/statistics/chat/game</span>
+<pre><span class="pl-ii">POST/status/chat/list/game</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
