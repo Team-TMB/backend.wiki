@@ -3,12 +3,21 @@
 
 ## 메인
 ### 로그인 🔑
-| Members             | Descriptions                                     |
-|---------------------|--------------------------------------------------|
+| URL | Descriptions |
+| --- | ------------ |
 | **POST** /login | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! |
 | **GET** /teams | [구단 조회](#구단-조회-get-teams) |
 | **PUT** /profile/team | [구단 선택하기](#구단-선택하기-put-profileteam) |
 | **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details) |
+
+### 오늘의 승부 예측 ⚾️
+| URL | Descriptions |
+| --- | ------------ |
+| **GET** /games |    [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games) |
+| **GET** /games/daily-replies | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies) |
+| **POST** /games/daily-reply | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply) |
+| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) |
+***
 
 ### 월간 승리요정 😇
 | Members             | Descriptions                                     |
@@ -144,6 +153,177 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ```json
 PUT /profile/details
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
+### 오늘의 승부예측 조회 GET games
+**Request Parameters**
+
+오늘의 승부예측 페이지 리스트를 조회하는 API입니다.
+
+|Filed|Type|Description|
+|-----|----|-----------|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| games | Array | 경기 목록 |
+| homeTeam |  | 홈 팀 정보 |
+| teamName | String | 팀 명 |
+| voteRatio | String | 투표율 |
+| teamLogoUrl | String | 팀 로고 url |
+| awayTeam |  | 어웨이 팀 정보 |
+| teamName | String | 팀 명 |
+| voteRatio | String | 투표율 |
+| teamLogoUrl | String | 팀 로고 url |
+| gameTime | String | 경기 시작 시간 |
+| status | String | 경기 상태 |
+
+
+**성공 예제**
+
+```json
+GET /games
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : { 
+   "games" : [
+     {
+       "homeTeam" : {
+         "teamName" : "기아 타이거즈",
+         "voteRatio" : "65%",
+         "teamLogoUrl" : "/team/asdasdasd12323.jpg"
+       },
+       "awayTeam" : {
+         "teamName" : "한화 이글스",
+         "voteRatio" : "35%",
+         "teamLogoUrl" : "/team/sd12a31234a.jpg"
+       },
+       "gameTime" : "14:00",
+       "status" : "진행중"
+     },
+     ...
+   ]
+ },
+ ]
+}
+```
+
+### 오늘의 승부예측 댓글 조회 GET games/daily-replies
+
+**Request Parameters**
+
+오늘의 승부예측 페이지의 댓글을 조회하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|page|Integer|페이지 번호 (Query Parameter)|
+|item|Integer|페이지별 조회 건 수 (Query Parameter)|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| `profile` |  | 프로필 정보 |
+| profileImageUrl | String | 프로필 이미지 url |
+| nickname | String | 닉네임 |
+| teamName | String | 팀명 |
+| teamLogoUrl | String | 팀 로고 url |
+| reply |  | 댓글 정보 |
+| replyId | Long | 댓글 ID |
+| comment | String | 댓글 내용 |
+| likeCount | Integer | 좋아요 갯수 |
+
+**성공 예제**
+
+```json
+GET /games/daily-replies?page=1&item=15
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : [
+ {
+   "profile" : {
+     "profileImageUrl" : "/profiles/asdasdasdasdasd.jpg",
+     "nickname" : "삼성짱",
+     "teamName" : "삼성 라이온즈",
+     "teamLogoUrl" : "/teams/asdasd123sas.jpg"
+   },
+   "reply" : {
+     "replyId" : 5,
+     "comment" : "언제 이기냐ㅠ",
+     "likeCount" : 30
+   }
+ }
+ ]
+}
+```
+
+### 오늘의 승부예측 댓글 작성 POST games/daily-reply
+
+**Request Parameters**
+
+오늘의 승부예측 페이지의 댓글을 작성하는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|comment|String|댓글 내용|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|-|-|-|
+
+**성공 예제**
+
+```json
+POST /games/daily-reply
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
+}
+```
+
+### 오늘의 승부예측 댓글 좋아요 POST games/daily-reply/{replyId}/like
+
+**Request Parameters**
+
+오늘의 승부예측 페이지 댓글의 좋아요 누르는 API입니다.
+
+|Filed|Type|Description|
+|-|-|-|
+|replyId|Long|댓글 ID (Path Variable)|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+|-|-|-|
+
+**성공 예제**
+
+```json
+POST /games/daily-reply/1/like
 
 {
  "code" : 200,
