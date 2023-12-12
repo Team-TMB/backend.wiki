@@ -192,7 +192,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
         {
           <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
           <span class="pl-ent">"content"</span> : <span class="pl-c1">이거 좋아요 눌러줘 </span>, 
-          <span class="pl-ent">"board_Count"</span> : <span class="pl-c1">1004</span>,
+          <span class="pl-ent">"board_Count"</span> : <span class="pl-c1">1004</span>
         },
         <span class="pl-ii">...</span>
      ]
