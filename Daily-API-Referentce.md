@@ -95,7 +95,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **Request Parameters**
 
 
-### 오늘의 승부예측 페이지의 승부예측 댓글 조회 POST/status/daily-reply
+### 오늘의 승부예측 페이지의 승부예측 댓글 조회 Get/status/daily-reply
 | Filed | Type | Description |
 | :--- | :---| :---|
 | -     |-    | -  |
