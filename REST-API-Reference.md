@@ -227,7 +227,7 @@ GET /statistics
 
 |Filed|Type|Description|
 |-|-|-|
-| page | Integer | 페이지 번호 |
+| page | Integer | 페이지 번호 (Query Parameter) |
 
 **Response Parameters**
 
