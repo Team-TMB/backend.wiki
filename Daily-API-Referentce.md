@@ -44,6 +44,11 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    team_name |  String  | 팀명   |
 |team_count |Integer   |승부예측 카운트 |
 |team_logo|String  |팀로고|
+|`status` |String  | 경기 진행 상황 |
+|today|Integer|경기 날짜 |
+|time|Integer|경기 시간|
+
+
 </div>
 </details>
 
