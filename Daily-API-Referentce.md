@@ -1,0 +1,264 @@
+### REST API Reference
+
+***
+* Version : 0.0.1
+## 메인
+(_크롤링 데이터 확인 후 수정 될 수 있습니다._)
+## 오늘의 승부 예측
+|          Clubs                          | Descriptions |
+| :-----------:                           | :-----------: |
+| GET/statistics                          |    [오늘의 승부예측 리스트 조회](#daily-kbo) |
+| POST/statistics/daily-reply             |    [오늘의 승부예측 댓글 조회](#2)    |
+| POST/statistics/daily-reply-writer      |    [오늘의 승부예측 댓글 작성](#2)    |
+| POST/statistics/daily-reply-favorite    |    [오늘의 승부예측 댓글 좋아요](#3)  |
+| POST/statistics/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
+***
+## 오늘의 승부예측 리스트 조회 GET statistics
+
+**Request Parameters**
+
+오늘의 승부예측 페이지의 승부예측 승리/패배 카운트를 조회하는 API입니다. 
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|   `win_club`   |    Array         |    오늘의 승부예측 목록    |
+|    team_name |  String  | 팀명   |
+|team_count |Integer   |승부예측 카운트 |
+|team_logo|String  |팀로고|
+|   `lose_club`   |    Array         |    오늘의 승부예측 목록    |
+|    team_name |  String  | 팀명   |
+|team_count |Integer   |승부예측 카운트 |
+|team_logo|String  |팀로고|
+</div>
+</details>
+
+**성공 예제**
+<details>
+<summary>성공 예제 확인하기</summary>
+<div markdown="1">
+
+<pre><span class="pl-ii">GET /statistics</span>
+
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"win_club"</span> : [
+        {
+          <span class="pl-ent">"team_name"</span> : <span class="pl-c1">SSG</span>,
+          <span class="pl-ent">"team_count"</span> : <span class="pl-c1">2</span>,
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>##$###$$##<span class="pl-pds">"</span></span>
+        },
+        <span class="pl-ii">...</span>
+      ],
+     <span class="pl-ent">"lose_club"</span> : [
+       {
+         <span class="pl-ent">"team_name"</span> : <span class="pl-c1">두산</span>,
+          <span class="pl-ent">"team_count"</span> : <span class="pl-c1">8</span>,
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>$$###$$##<span class="pl-pds">"</span></span>
+       },
+        <span class="pl-ent">"status"</span> : <span class="pl-c1">진행중</span>,
+        <span class="pl-ent">"today"</span> : <span class="pl-c1">경기날짜</span>,
+        <span class="pl-ent">"time"</span> : <span class="pl-c1">경기 시작 시간</span>,
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+***
+
+## 오늘의 승부예측 댓글
+**Request Parameters**
+
+
+### 오늘의 승부예측 페이지의 승부예측 댓글 조회 POST/statistics/daily-reply
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    id|  String  | 아이디   |
+|    content|  String  | 댓글 내용   |
+|    title_club|  String  | 댓글 작성자 팀명  |
+|    like_count|  Integer| 좋아요 COUNT   |
+
+<pre><span class="pl-ii">POST/statistics/daily-reply</span>
+
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">크....투수 지렸다.....</span>  ,
+          <span class="pl-ent">"title_club"</span> : <span class="pl-s"><span class="pl-pds""</span>삼성<span>
+          <span class="pl-ent">"like-count"</span> : <span class="pl-c1">263</span>
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+***
+
+
+
+### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/statistics/daily-reply-writer
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    id|  String  | 아이디   |
+|    content|  String  | 댓글 내용   |
+
+<pre><span class="pl-ii">POST/statistics/daily-reply-writer</span>
+
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">ㅋㅋ 님들 이거보셈 ㅋㅋ </span>  
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+
+***
+
+
+### 오늘의 승부예측 댓글 좋아요 POST/statistics/daily-reply-favorite   
+
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    boardId |  String  |댓글 아이디   |
+|    content|  String  | 댓글 내용   |
+|    board_Count|  Integer| 댓글 좋아요 갯수   |
+
+<pre><span class="pl-ii">POST/statistics/daily-reply-favorite</span>
+
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">이거 좋아요 눌러줘 </span>  
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">4</span>,
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+
+***
+
+
+### 오늘의 승부예측 댓글 신고하기 POST/statistics/daily-reply-declaration 
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    declaration_No |  Integer  | 댓글 신고 넘버   |
+|    username|  String  | 신고 당하는 사람   |
+|    name|  String  |신고하는 사람   |
+|    content|  String  | 댓글 내용   |
+
+<pre><span class="pl-ii">POST/statistics/daily-reply-declaration</span>
+
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"declaration_No "</span> : <span class="pl-c1">382</span>,
+          <span class="pl-ent">"username"</span> : <span class="pl-c1"> kingWang01 </span>,
+          <span class="pl-ent">"name"</span> : <span class="pl-c1">baseball001</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1"> 욕을 너무 하네요 ㄷㄷ </span>  
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+
+***
+
+
+
+
+
+
+
+
+
+
+
