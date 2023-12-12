@@ -36,11 +36,11 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed | Type | Description |
 | :--- | :---| :---|
-|   `win_club`   |    Array         |    오늘의 승부예측 목록    |
+|   `home_club`   |    Array         |    오늘의 승부예측 목록    |
 |    team_name |  String  | 팀명   |
 |team_count |Integer   |승부예측 카운트 |
 |team_logo|String  |팀로고|
-|   `lose_club`   |    Array         |    오늘의 승부예측 목록    |
+|   `away_club`   |    Array         |    오늘의 승부예측 목록    |
 |    team_name |  String  | 팀명   |
 |team_count |Integer   |승부예측 카운트 |
 |team_logo|String  |팀로고|
@@ -59,7 +59,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
  <span class="pl-ent">"data"</span> : [
    { 
-      <span class="pl-ent">"win_club"</span> : [
+      <span class="pl-ent">"home_club"</span> : [
         {
           <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"SSG"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">2</span>,
@@ -67,7 +67,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
         },
         <span class="pl-ii">...</span>
       ],
-     <span class="pl-ent">"lose_club"</span> : [
+     <span class="pl-ent">"away_club"</span> : [
        {
          <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"두산"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">8</span>,
