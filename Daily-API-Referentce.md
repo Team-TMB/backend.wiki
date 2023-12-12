@@ -61,21 +61,21 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"win_club"</span> : [
         {
-          <span class="pl-ent">"team_name"</span> : <span class="pl-c1">SSG</span>,
+          <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"SSG"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">2</span>,
-          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>##$###$$##<span class="pl-pds">"</span></span>
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>"##$###$$##"<span class="pl-pds">"</span></span>
         },
         <span class="pl-ii">...</span>
       ],
      <span class="pl-ent">"lose_club"</span> : [
        {
-         <span class="pl-ent">"team_name"</span> : <span class="pl-c1">두산</span>,
+         <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"두산"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">8</span>,
-          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>$$###$$##<span class="pl-pds">"</span></span>
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>"$$###$$##"<span class="pl-pds">"</span></span>
        },
-        <span class="pl-ent">"status"</span> : <span class="pl-c1">진행중</span>,
-        <span class="pl-ent">"today"</span> : <span class="pl-c1">경기날짜</span>,
-        <span class="pl-ent">"time"</span> : <span class="pl-c1">경기 시작 시간</span>,
+        <span class="pl-ent">"status"</span> : <span class="pl-c1">"진행중"</span>,
+        <span class="pl-ent">"today"</span> : <span class="pl-c1">"23-12-23"</span>,
+        <span class="pl-ent">"time"</span> : <span class="pl-c1">"14:00"</span>,
         <span class="pl-ii">...</span>
      ]
    },
@@ -115,9 +115,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">크....투수 지렸다.....</span>  ,
-          <span class="pl-ent">"title_club"</span> : <span class="pl-s"><span class="pl-pds""</span>삼성<span>,
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">"baseball001"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"크....투수 지렸다....."</span>  ,
+          <span class="pl-ent">"title_club"</span> : <span class="pl-s"><span class="pl-pds""</span>"삼성"<span>,
           <span class="pl-ent">"like-count"</span> : <span class="pl-c1">263</span>
         },
         <span class="pl-ii">...</span>
@@ -152,8 +152,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">ㅋㅋ 님들 이거보셈 ㅋㅋ </span>  
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">"baseball001"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"ㅋㅋ 님들 이거보셈 ㅋㅋ" </span>  
         },
         <span class="pl-ii">...</span>
      ]
@@ -190,8 +190,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">이거 좋아요 눌러줘 </span>, 
+          <span class="pl-ent">"id"</span> : <span class="pl-c1">"baseball001"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"이거 좋아요 눌러줘" </span>, 
           <span class="pl-ent">"board_Count"</span> : <span class="pl-c1">1004</span>
         },
         <span class="pl-ii">...</span>
@@ -229,9 +229,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
       <span class="pl-ent">"daily-reply"</span> : [
         {
           <span class="pl-ent">"declaration_No "</span> : <span class="pl-c1">382</span>,
-          <span class="pl-ent">"username"</span> : <span class="pl-c1"> kingWang01 </span>,
-          <span class="pl-ent">"name"</span> : <span class="pl-c1">baseball001</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1"> 욕을 너무 하네요 ㄷㄷ </span>  
+          <span class="pl-ent">"username"</span> : <span class="pl-c1">"kingWang01" </span>,
+          <span class="pl-ent">"name"</span> : <span class="pl-c1">"baseball001"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1"> "욕을 너무 하네요 ㄷㄷ" </span>  
         },
         <span class="pl-ii">...</span>
      ]
@@ -272,10 +272,10 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"chat_id"</span> : <span class="pl-c1">ChatId</span>,
-          <span class="pl-ent">"profile"</span> : <span class="pl-c1">####@@@###</span>,
-          <span class="pl-ent">"team_color"</span> : <span class="pl-c1">파랑</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">안녕하세요 삼성 화이팅 ~!</span>     
+          <span class="pl-ent">"chat_id"</span> : <span class="pl-c1">"ChatId"</span>,
+          <span class="pl-ent">"profile"</span> : <span class="pl-c1">"####@@@###"</span>,
+          <span class="pl-ent">"team_color"</span> : <span class="pl-c1">"파랑"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"안녕하세요 삼성 화이팅 ~!"</span>     
         },
         <span class="pl-ii">...</span>
      ]
@@ -310,8 +310,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"hometeam"</span> : <span class="pl-c1">삼성</span>,
-          <span class="pl-ent">"awayteam"</span> : <span class="pl-c1">두산</span>
+          <span class="pl-ent">"hometeam"</span> : <span class="pl-c1">"삼성"</span>,
+          <span class="pl-ent">"awayteam"</span> : <span class="pl-c1">"두산"</span>
         },
         <span class="pl-ii">...</span>
      ]
@@ -353,11 +353,11 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">오늘 삼성이 3번타자가 삼진 될까? 안될까</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"오늘 삼성이 3번타자가 삼진 될까? 안될까"</span>,
           <span class="pl-ent">"Question"</span> : <span class="pl-c1">2</span>,
-          <span class="pl-ent">"Question_light_content"</span> : <span class="pl-c1">된다</span>,
+          <span class="pl-ent">"Question_light_content"</span> : <span class="pl-c1">"된다"</span>,
           <span class="pl-ent">"Question_light_count"</span> : <span class="pl-c1">30</span>,
-          <span class="pl-ent">"Question_left_content"</span> : <span class="pl-c1">안된다</span>,
+          <span class="pl-ent">"Question_left_content"</span> : <span class="pl-c1">"안된다"</span>,
           <span class="pl-ent">"Question_left_count"</span> : <span class="pl-c1">87</span>
         },
         <span class="pl-ii">...</span>
