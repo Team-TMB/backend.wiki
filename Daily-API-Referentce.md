@@ -12,6 +12,9 @@
 | POST/statistics/daily-reply-writer      |    [오늘의 승부예측 댓글 작성](#2)    |
 | POST/statistics/daily-reply-favorite    |    [오늘의 승부예측 댓글 좋아요](#3)  |
 | POST/statistics/daily-reply-declaration |    [오늘의 승부예측 댓글 신고하기](#4)|
+| POST/statistics/chat                    |    [채팅방 API](#4)|
+| POST/statistics/chat/list               |    [채팅방 LIST API](#4)|
+| POST/statistics/chat/game               |    [채팅방 미니투표 API ](#4)|
 ***
 ## 오늘의 승부예측 리스트 조회 GET statistics
 
@@ -83,7 +86,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ***
 
-## 오늘의 승부예측 댓글
+## 오늘의 승부예측 댓글 POST statistics
 **Request Parameters**
 
 
@@ -251,6 +254,132 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 ***
+
+## 채팅 API POST statistics
+**Request Parameters**
+
+### 채팅방 API  POST/statistics/chat
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    chat_id|  String  | 채팅방 id   |
+|    profile|  String  | 프로필  |
+|    team_color |  String  |팀명 컬러|
+|    content|  String  | 채팅 내용|
+
+<pre><span class="pl-ii">POST/statistics/chat</span>
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"chat_id"</span> : <span class="pl-c1">ChatId</span>,
+          <span class="pl-ent">"profile"</span> : <span class="pl-c1">####@@@###</span>,
+          <span class="pl-ent">"team_color"</span> : <span class="pl-c1">파랑</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">안녕하세요 삼성 화이팅 ~!</span>     
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+### 채팅방 LIST API  POST/statistics/chat/list
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    hometeam|  String  | 홈 팀명   |
+|    awayteam|  String  | 어웨이팀명|
+
+
+<pre><span class="pl-ii">POST/statistics/chat/list</span>
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"hometeam"</span> : <span class="pl-c1">삼성</span>,
+          <span class="pl-ent">"awayteam"</span> : <span class="pl-c1">두산</span>
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+
+### 채팅방 미니투표 API  POST/statistics/chat/game
+
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+| -     |-    | -  |
+
+
+<details>
+<summary>반환 정보 조회</summary>
+<div markdown="1">
+
+| Filed | Type | Description |
+| :--- | :---| :---|
+|    content|  String  | 미니투표 질문 내용   |
+|    Question|  Integer| 질문권 갯수|
+|    Question_light_content|  String  | 질문권 왼쪽 내용|
+|    Question_light_count|  Integer| 질문권 왼쪽 count|
+|    Question_left_content|  String  | 질문권 오른쪽 내용|
+|    Question_left_count|  Integer| 질문권 오른쪽 count |
+
+
+
+<pre><span class="pl-ii">POST/statistics/chat/game</span>
+{
+ <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
+ <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
+ <span class="pl-ent">"data"</span> : [
+   { 
+      <span class="pl-ent">"daily-reply"</span> : [
+        {
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">오늘 삼성이 3번타자가 삼진 될까? 안될까</span>,
+          <span class="pl-ent">"Question"</span> : <span class="pl-c1">2</span>,
+          <span class="pl-ent">"Question_light_content"</span> : <span class="pl-c1">된다</span>,
+          <span class="pl-ent">"Question_light_count"</span> : <span class="pl-c1">30</span>,
+          <span class="pl-ent">"Question_left_content"</span> : <span class="pl-c1">안된다</span>,
+          <span class="pl-ent">"Question_left_count"</span> : <span class="pl-c1">87</span>
+        },
+        <span class="pl-ii">...</span>
+     ]
+   },
+  ]
+}</pre>
+</div>
+</details>
+
+
 
 
 
