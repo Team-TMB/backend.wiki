@@ -114,7 +114,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
         {
           <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
           <span class="pl-ent">"content"</span> : <span class="pl-c1">크....투수 지렸다.....</span>  ,
-          <span class="pl-ent">"title_club"</span> : <span class="pl-s"><span class="pl-pds""</span>삼성<span>
+          <span class="pl-ent">"title_club"</span> : <span class="pl-s"><span class="pl-pds""</span>삼성<span>,
           <span class="pl-ent">"like-count"</span> : <span class="pl-c1">263</span>
         },
         <span class="pl-ii">...</span>
@@ -195,7 +195,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
       <span class="pl-ent">"daily-reply"</span> : [
         {
           <span class="pl-ent">"id"</span> : <span class="pl-c1">baseball001</span>,
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">이거 좋아요 눌러줘 </span>  
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">이거 좋아요 눌러줘 </span>, 
           <span class="pl-ent">"id"</span> : <span class="pl-c1">4</span>,
         },
         <span class="pl-ii">...</span>
