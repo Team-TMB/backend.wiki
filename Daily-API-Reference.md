@@ -358,7 +358,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
    { 
       <span class="pl-ent">"daily-reply"</span> : [
         {
-          <span class="pl-ent">"content"</span> : <span class="pl-c1">"오늘 삼성이 3번타자가 삼진 될까? 안될까"</span>,
+          <span class="pl-ent">"content"</span> : <span class="pl-c1">"오늘 삼성 3번타자가 삼진 될까? 안될까"</span>,
           <span class="pl-ent">"Question"</span> : <span class="pl-c1">2</span>,
           <span class="pl-ent">"Question_light_content"</span> : <span class="pl-c1">"된다"</span>,
           <span class="pl-ent">"Question_light_count"</span> : <span class="pl-c1">30</span>,
