@@ -111,7 +111,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    title_club|  String  | 댓글 작성자 팀명  |
 |    like_count|  Integer| 좋아요 COUNT   |
 
-<pre><span class="pl-ii">POST/status/daily-reply</span>
+<pre><span class="pl-ii">GET/status/daily-reply</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
@@ -133,7 +133,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/status/daily-reply-writer
+### 오늘의 승부예측 페이지의 승부예측 댓글 작성 POST/status/daily-reply
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -148,7 +148,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    id|  String  | 아이디   |
 |    content|  String  | 댓글 내용   |
 
-<pre><span class="pl-ii">POST/status/daily-reply-writer</span>
+<pre><span class="pl-ii">POST/status/daily-reply</span>
 
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
