@@ -63,7 +63,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
         {
           <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"SSG"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">2</span>,
-          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>"##$###$$##"<span class="pl-pds">"</span></span>
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>##$###$$##<span class="pl-pds">"</span></span>
         },
         <span class="pl-ii">...</span>
       ],
@@ -71,7 +71,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
        {
          <span class="pl-ent">"team_name"</span> : <span class="pl-c1">"두산"</span>,
           <span class="pl-ent">"team_count"</span> : <span class="pl-c1">8</span>,
-          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>"$$###$$##"<span class="pl-pds">"</span></span>
+          <span class="pl-ent">"team_logo"</span> : <span class="pl-s"><span class="pl-pds">"</span>$$###$$##<span class="pl-pds">"</span></span>
        },
         <span class="pl-ent">"status"</span> : <span class="pl-c1">"진행중"</span>,
         <span class="pl-ent">"today"</span> : <span class="pl-c1">"23-12-23"</span>,
