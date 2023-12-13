@@ -249,10 +249,10 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ***
 
-## 채팅 API GET status
+## 채팅 API ws status
 **Request Parameters**
 
-### 채팅방 API  GET/status/chat
+### 채팅방 API  sw/status/chat
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -269,7 +269,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    team_color |  String  |팀명 컬러|
 |    content|  String  | 채팅 내용|
 
-<pre><span class="pl-ii">GET/status/chat</span>
+<pre><span class="pl-ii">ws/status/chat</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
@@ -290,7 +290,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </div>
 </details>
 
-### 채팅방 LIST API  GET/status/chat/list
+### 채팅방 LIST API  ws/status/chat/list
 
 | Filed | Type | Description |
 | :--- | :---| :---|
@@ -307,7 +307,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |    awayteam|  String  | 어웨이팀명|
 
 
-<pre><span class="pl-ii">GET/status/chat/list</span>
+<pre><span class="pl-ii">ws/status/chat/list</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
@@ -327,7 +327,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 </details>
 
 
-### 채팅방 미니투표 API  GET/status/chat/list/game
+### 채팅방 미니투표 API  ws/status/chat/list/game
 
 
 | Filed | Type | Description |
@@ -350,7 +350,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 
-<pre><span class="pl-ii">GET/status/chat/list/game</span>
+<pre><span class="pl-ii">ws/status/chat/list/game</span>
 {
  <span class="pl-ent">"code"</span> : <span class="pl-c1">200</span>,
  <span class="pl-ent">"message"</span> : <span class="pl-s"><span class="pl-pds">"</span>정상 처리 되었습니다.<span class="pl-pds">"</span></span>,
