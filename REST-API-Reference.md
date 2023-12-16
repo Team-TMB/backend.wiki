@@ -1,12 +1,12 @@
 # REST API Reference
 
-- Version : 1.0.0
+- Version : 0.0.9
 
 ## 메인
 
 ### 로그인 🔑
 
-| URL                      | Descriptions                                                  | 토큰 여부 |
+| URL                      | Descriptions                                                  | Token |
 |--------------------------|---------------------------------------------------------------|-------|
 | **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     |
 | **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     |
@@ -15,7 +15,7 @@
 
 ### 오늘의 승부 예측 ⚾️
 
-| URL                              | Descriptions                                                         | 토큰 여부 |
+| URL                              | Descriptions                                                         | Token |
 |----------------------------------|----------------------------------------------------------------------|-------|
 | **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     |
 | **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     |
@@ -25,14 +25,14 @@
 
 ### 채팅방 👨‍👩‍👧‍👦
 
-| URL                 | Descriptions                      | 토큰 여부 |
+| URL                 | Descriptions                      | Token |
 |---------------------|-----------------------------------|-------|
 | **WS** /games/chat  | [채팅](#채팅-ws-gamesgameIdchat)      | O     |
 | **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     |
 
 ### 월간 승리요정 😇
 
-| URL                             | Descriptions                                                      | 토큰 여부 |
+| URL                             | Descriptions                                                      | Token |
 |---------------------------------|-------------------------------------------------------------------|-------|
 | **GET** /statistics             | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                  | O     |
 | **GET** /statistics/replies     | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)             | O     |
@@ -44,11 +44,11 @@
 
 ### 마이페이지 🧑‍💻
 
-| URL                             | Description                                                |
-|---------------------------------|------------------------------------------------------------|
-| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     |
-| **GET** /profile/history/vote | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvote) |
-| **GET** /profile/history/gift | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygift) |
+| URL                             | Description                                                | Token |
+|---------------------------------|------------------------------------------------------------| O |
+| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O |
+| **GET** /profile/history/vote | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvote) | O |
+| **GET** /profile/history/gift | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygift) | O |
 
 ***
 
