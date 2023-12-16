@@ -1,34 +1,40 @@
 # REST API Reference
-- Version : 0.0.1
+- Version : 0.0.9
 
 ## 메인
 ### 로그인 🔑
-| URL | Descriptions |
-| --- | ------------ |
-| **POST** /login | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! |
-| **GET** /teams | [구단 조회](#구단-조회-get-teams) |
-| **PUT** /profile/team | [구단 선택하기](#구단-선택하기-put-profileteam) |
-| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details) |
+| URL | Descriptions | 토큰 여부 |
+| --- | ------------ | ------- |
+| **POST** /login | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X |
+| **GET** /teams | [구단 조회](#구단-조회-get-teams) | O |
+| **PUT** /profile/team | [구단 선택하기](#구단-선택하기-put-profileteam) | O |
+| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details) | O |
 
 ### 오늘의 승부 예측 ⚾️
-| URL | Descriptions |
-| --- | ------------ |
-| **GET** /games |    [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games) |
-| **GET** /games/daily-replies | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies) |
-| **POST** /games/daily-reply | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply) |
-| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) |
+| URL | Descriptions | 토큰 여부 |
+| --- | ------------ | ------- |
+| **GET** /games |    [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games) | O |
+| **POST** /games/vote | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote) | O |
+| **GET** /games/daily-replies | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies) | O |
+| **POST** /games/daily-reply | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply) | O |
+| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O |
 ***
 
+### 채팅방 👨‍👩‍👧‍👦
+| URL | Descriptions | 토큰 여부 |
+|-----|--------------| ------- |
+| **WS** games/chat | [채팅](#채팅-ws-gamesgameIdchat) | O |
+
 ### 월간 승리요정 😇
-| Members             | Descriptions                                     |
-|---------------------|--------------------------------------------------|
-| **GET** /statistics | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics) |
-| **GET** /statistics/replies | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies) |
-| **POST** /statistics/reply | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply) |
-| **DELETE** /statistics/replies | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid) |
-| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) |
-| **GET** /profiles | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid) |
-| **GET** /statistics/week | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek) |
+| URL           | Descriptions                                     | 토큰 여부 |
+|---------------------|--------------------------------------------------|------|
+| **GET** /statistics | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics) | O |
+| **GET** /statistics/replies | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies) | O |
+| **POST** /statistics/reply | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply) | O |
+| **DELETE** /statistics/replies | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid) | O |
+| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) | O |
+| **GET** /profiles | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid) | O |
+| **GET** /statistics/week | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek) | O |
 ***
 
 ### 로그인 POST login
@@ -176,6 +182,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
 | `games` | Array | 경기 목록 |
+| gameId | Long | 게임 ID |
 | homeTeam |  | 홈 팀 정보 |
 | teamName | String | 팀 명 |
 | voteRatio | String | 투표율 |
@@ -199,6 +206,7 @@ GET /games
  "data" : { 
    "games" : [
      {
+       "gameId" : 1,
        "homeTeam" : {
          "teamName" : "기아 타이거즈",
          "voteRatio" : "65%",
@@ -216,6 +224,36 @@ GET /games
    ]
  },
  ]
+}
+```
+
+### 오늘의 승부예측 투표 POST games/{gameId}/vote
+
+**Request Parameters**
+
+ 오늘의 승부예측 페이지에서 승부예측 투표하는 API입니다.
+
+|Filed|Type|Description|
+|-----|----|-----------|
+| gameId | Long | 게임 ID (Path Variable) |
+| teamId | Long | 투표한 팀 ID |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+
+**성공 예제**
+
+```json
+POST /games/1/vote
+
+{
+ "code" : 200,
+ "message" : "정상적으로 처리되었습니다.",
+ "data" : []
 }
 ```
 
@@ -329,6 +367,47 @@ POST /games/daily-reply/1/like
  "code" : 200,
  "message" : "정상적으로 처리되었습니다.",
  "data" : []
+}
+```
+
+### 채팅 WS games/{gameId}/chat
+
+**Request Parameters**
+
+ 채팅방에서 채팅을 전송하는 API입니다.
+
+|Filed|Type|Description|
+|-----|----|-----------|
+| gameId | Long | 게임ID (Path Variable) |
+| type | String | 메시지 타입 (일반 채팅, 외치기 구분) |
+| content | String | 채팅 내용 |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| `profile` | | 프로필 정보 |
+| profileImageUrl | String | 프로필 이미지 url |
+| nickname | String | 닉네임 |
+| teamType | String | 투표한 팀 정보 (home, away) |
+| type | String | 메시지 타입 (일반 채팅, 외치기) |
+| content | String | 채팅 내용 |
+
+**성공 예제**
+
+```json
+WS games/1/chat
+
+{
+  "profile" : {
+    "profileImageUrl" : "/profile/asdasdadasd21.jpg",
+    "nickname" : "한화최고",
+    "teamType" : "home"
+  },
+  "type" : "normal",
+  "content" : "메롱"
 }
 ```
 
