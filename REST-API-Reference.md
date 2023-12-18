@@ -45,10 +45,11 @@
 ### 마이페이지 🧑‍💻
 
 | URL                             | Description                                                | Token |
-|---------------------------------|------------------------------------------------------------| O |
-| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O |
-| **GET** /profile/history/vote | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvote) | O |
-| **GET** /profile/history/gift | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygift) | O |
+|---------------------------------|------------------------------------------------------------|-------|
+| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O     |
+| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics)| O     |
+| **GET** /profile/history/votes | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes) | O     |
+| **GET** /profile/history/gifts | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts) | O     |
 
 ***
 
@@ -801,7 +802,89 @@ GET /profile/details
 }
 ```
 
-### 마이페이지 선물내역 조회 GET profile/history/gift
+### 마이페이지 요정 통계 조회 GET profile/history/fairy-statistics
+
+**Request Parameters**
+
+마이페이지의 요정 횟수 통계를 조회하는 API입니다.
+
+| Filed | Type | Description |
+| ----- | ---- | ----------- |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| fairyData | | 통계 내용 |
+| rank | Integer | 등 수 |
+| title | String | 승리요정/패배요정 등 수 정보 |
+| count | Integer | 횟수 |
+
+**성공 예제**
+
+```json
+GET /profile/history/fairy-statistics
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": [
+    "fairyData" : {
+      "rank" : 1,
+      "title" : "승리요정 1등",
+      "count" : 9
+    },
+    ...
+  ]
+}
+```
+
+### 마이페이지 요정 기록 조회 GET profile/history/votes
+
+**Request Parameters**
+
+마이페이지의 요정 기록을 조회하는 API입니다.
+
+| Filed | Type | Description |
+| ----- | ---- | ----------- |
+| page | Integer | 페이지 번호 (Query Parameter) |
+| list | Integer | 건 수 (Query Parameter) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type    | Description |
+|-----------------|---------|-------------|
+| fairyData | | 요정 정보 |
+| type | String | 승리요정/패배요정 구분 |
+| rank | Integer | 등 수 |
+| comment | String | 한마디 |
+| historyDate | Date | 날짜 |
+
+**성공 예제**
+
+```json
+GET /profile/history/votes?page=1&list=10
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": [
+    "fairyData" : {
+      "type" : "승리요정",
+      "rank" : 1,
+      "comment" : "한마디~",
+      "historyDate" : "2023-12-01"
+    },
+    ...
+  ]
+}
+```
+
+### 마이페이지 선물내역 조회 GET profile/history/gifts
 
 **Request Parameters**
 
@@ -827,7 +910,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /profile/history/gift?page=1&list=10
+GET /profile/history/gifts?page=1&list=10
 
 {
   "code": 200,
