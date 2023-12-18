@@ -6,22 +6,22 @@
 
 ### 로그인 🔑
 
-| URL                      | Descriptions                                                  | Token |
-|--------------------------|---------------------------------------------------------------|-------|
-| **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     |
-| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     |
-| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     |
-| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     |
+| URL                      | Descriptions                                                  | Token | 구현 여부 |
+|--------------------------|---------------------------------------------------------------|-------| ------- |
+| **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O |
+| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | |
+| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | |
+| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     | |
 
 ### 오늘의 승부 예측 ⚾️
 
-| URL                              | Descriptions                                                         | Token |
-|----------------------------------|----------------------------------------------------------------------|-------|
-| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     |
-| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     |
-| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     |
-| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     |
-| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     |
+| URL                              | Descriptions                                                         | Token | 구현 여부 |
+|----------------------------------|----------------------------------------------------------------------|-------| ------- |
+| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     | |
+| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     | |
+| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     | |
+| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     | |
+| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     | |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -32,24 +32,24 @@
 
 ### 월간 승리요정 😇
 
-| URL                             | Descriptions                                                      | Token |
-|---------------------------------|-------------------------------------------------------------------|-------|
-| **GET** /statistics             | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                  | O     |
-| **GET** /statistics/replies     | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)             | O     |
-| **POST** /statistics/reply      | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)              | O     |
-| **DELETE** /statistics/replies  | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)   | O     |
-| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) | O     |
-| **GET** /profiles               | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)            | O     |
-| **GET** /statistics/week        | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                      | O     |
+| URL                             | Descriptions                                                      | Token | 구현 여부 |
+|---------------------------------|-------------------------------------------------------------------|-------| ------- |
+| **GET** /statistics             | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                  | O     | |
+| **GET** /statistics/replies     | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)             | O     | |
+| **POST** /statistics/reply      | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)              | O     | |
+| **DELETE** /statistics/replies  | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)   | O     | |
+| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) | O     | |
+| **GET** /profiles               | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)            | O     | |
+| **GET** /statistics/week        | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                      | O     | |
 
 ### 마이페이지 🧑‍💻
 
-| URL                             | Description                                                | Token |
-|---------------------------------|------------------------------------------------------------|-------|
-| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O     |
-| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics)| O     |
-| **GET** /profile/history/votes | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes) | O     |
-| **GET** /profile/history/gifts | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts) | O     |
+| URL                             | Description                                                | Token | 구현 여부 |
+|---------------------------------|------------------------------------------------------------|-------| ------- |
+| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O     | |
+| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics)| O     | |
+| **GET** /profile/history/votes | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes) | O     | |
+| **GET** /profile/history/gifts | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts) | O     | |
 
 ***
 
