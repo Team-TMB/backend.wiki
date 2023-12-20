@@ -9,9 +9,9 @@
 | URL                      | Descriptions                                                  | Token | 구현 여부 |
 |--------------------------|---------------------------------------------------------------|-------| ------- |
 | **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O |
-| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | |
-| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | |
-| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     | |
+| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | | O |
+| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | | O |
+| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     | | O |
 
 ### 오늘의 승부 예측 ⚾️
 
