@@ -478,18 +478,20 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |----------------|---------|-------------|
 | `winMembers`   | Array   | 승리요정 목록     |
 | rank           | Integer | 등 수         |
-| winFairyCount  | Integer | 승리요정 횟수     |
-| votePercent    | Integer | 적중률         |
-| memberId       | Integer | 사용자 ID      |
+| voteRatio      | Integer | 적중률         |
 | nickname       | String  | 닉네임         |
+| winFairyCount  | Integer | 승리요정 횟수    |
+| loseFairyCount | Integer | 패배요정 횟수    |
 | title          | String  | 한마디         |
+| teamLogoUrl    | String  | 팀 로고 url    |
 | `loseMembers`  | Array   | 패배요정 목록     |
 | rank           | Integer | 등 수         |
-| loseFairyCount | Integer | 패배요정 횟수     |
-| votePercent    | Integer | 적중률         |
-| memberId       | Integer | 사용자 ID      |
+| voteRatio      | Integer | 적중률         |
 | nickname       | String  | 닉네임         |
+| winFairyCount  | Integer | 승리요정 횟수    |
+| loseFairyCount | Integer | 패배요정 횟수    |
 | title          | String  | 한마디         |
+| teamLogoUrl    | String  | 팀 로고 url    |
 
 **성공 예제**
 
@@ -503,22 +505,24 @@ GET /statistics
     "winMembers": [
       {
         "rank": 1,
+        "voteRatio": 90,
+        "nickname": "테스트유저1",
         "winFairyCount": 10,
-        "votePercent": 75,
-        "memberId": 13,
-        "nickname": "테스트유저",
-        "title": "야호~"
+        "loseFairyCount": 2,
+        "title": "한마디~"
+        "teamLogoUrl": "/team/asdasdsa123.jpg"
       },
       ...
     ],
     "lose_members": [
       {
         "rank": 1,
-        "lostFairyCount": 4,
-        "votePercent": 100,
-        "memberId": 25,
-        "nickname": "직관가면맨날짐",
-        "title": "ㅜㅜ"
+        "voteRatio": 90,
+        "nickname": "패배요정나야나",
+        "winFairyCount": 1,
+        "loseFairyCount": 4,
+        "title": "ㅠㅠ"
+        "teamLogoUrl": "/team/asdasdsa123.jpg"
       },
       ...
     ]
