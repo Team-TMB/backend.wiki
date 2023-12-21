@@ -1,6 +1,5 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/4827485b-b9b8-4ed9-b7f2-15be0e213397)
-
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/863d2ef1-8a4c-45f4-be0b-3fa26bc52708)
 
 ---
 
@@ -106,6 +105,7 @@ create table reply(
 	reply_id bigint auto_increment primary key,
     member_id bigint not null,
     content varchar(1000) not null,
+    reply_type varchar(10) not null,
     created_at datetime not null default current_timestamp,
     modified_at datetime,
     foreign key(member_id) references member(member_id)
