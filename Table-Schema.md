@@ -1,5 +1,6 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/49c1e88e-6d46-43d4-9440-1c7eb122b406)
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/b9036468-6124-4824-974d-1b36885452d0)
+
 
 ---
 
@@ -113,10 +114,11 @@ create table gift_token_log(
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table monthly_fairy(
-	monthly_fairy_id bigint auto_increment primary key,
-	statistic_month int not null,
+    monthly_fairy_id bigint auto_increment primary key,
+    statistic_month int not null,
     type varchar(10) not null,
     fairy_rank int not null,
+    vote_ratio int not null,
     member_id bigint not null,
 	foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
