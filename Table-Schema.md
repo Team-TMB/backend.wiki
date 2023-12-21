@@ -1,5 +1,5 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/b9036468-6124-4824-974d-1b36885452d0)
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/4827485b-b9b8-4ed9-b7f2-15be0e213397)
 
 
 ---
@@ -29,7 +29,7 @@ create table member (
 	token int default 0 not null,
     level int default 1 not null,
 	created_at datetime not null default current_timestamp,
-    modified_at datetime, 
+    modified_at datetime,
     foreign key(team_id) references team(team_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -58,27 +58,6 @@ create table game_vote(
     modified_at datetime,
     foreign key(game_id) references game(game_id),
     foreign key(team_id) references team(team_id),
-    foreign key(member_id) references member(member_id)
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-create table game_reply (
-	game_reply_id bigint auto_increment primary key,
-    member_id bigint not null,
-    game_id bigint not null,
-    content varchar(1000) not null,
-    created_at datetime not null default current_timestamp,
-    modified_at datetime,
-    foreign key(member_id) references member(member_id),
-    foreign key(game_id) references game(game_id)
-)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
-
-create table game_reply_like(
-	game_reply_like_id bigint auto_increment primary key,
-    game_reply_id bigint not null,
-    member_id bigint not null,
-    created_at datetime not null default current_timestamp,
-    modified_at datetime,
-    foreign key(game_reply_id) references game_reply(game_reply_id),
     foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -123,24 +102,22 @@ create table monthly_fairy(
 	foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table monthly_fairy_reply (
-	monthly_fairy_reply_id bigint auto_increment primary key,
+create table reply(
+	reply_id bigint auto_increment primary key,
     member_id bigint not null,
-    monthly_fairy_id bigint not null,
     content varchar(1000) not null,
     created_at datetime not null default current_timestamp,
     modified_at datetime,
-    foreign key(member_id) references member(member_id),
-    foreign key(monthly_fairy_id) references monthly_fairy(monthly_fairy_id)
+    foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
-create table monthly_fairy_reply_like(
-	monthly_fairy_reply_like_id bigint auto_increment primary key,
-    monthly_fairy_reply_id bigint not null,
-    member_id bigint not null,
-    created_at datetime not null default current_timestamp,
-    modified_at datetime,
-    foreign key(monthly_fairy_reply_id) references monthly_fairy_reply(monthly_fairy_reply_id),
-    foreign key(member_id) references member(member_id)
+create table reply_like(
+	reply_like_id bigint auto_increment primary key,
+	member_id bigint not null,
+	reply_id bigint not null,
+	created_at datetime not null default current_timestamp,
+	modified_at datetime,
+	foreign key(reply_id) references reply(reply_id),
+	foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
