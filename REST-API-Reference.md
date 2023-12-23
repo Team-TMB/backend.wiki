@@ -1,27 +1,27 @@
 # REST API Reference
 
-- Version : 0.0.9
+- Version : 1.0.0
 
 ## 메인
 
 ### 로그인 🔑
 
 | URL                      | Descriptions                                                  | Token | 구현 여부 |
-|--------------------------|---------------------------------------------------------------|-------| ------- |
-| **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O |
-| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | O |
-| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O |
-| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     | O |
+|--------------------------|---------------------------------------------------------------|-------|-------|
+| **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
+| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
+| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
+| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profile/details)                     | O     | O     |
 
 ### 오늘의 승부 예측 ⚾️
 
 | URL                              | Descriptions                                                         | Token | 구현 여부 |
-|----------------------------------|----------------------------------------------------------------------|-------| ------- |
-| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     | |
-| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     | |
-| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     | |
-| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     | |
-| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     | |
+|----------------------------------|----------------------------------------------------------------------|-------|-------|
+| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     |       |
+| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     |       |
+| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     |       |
+| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     |       |
+| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     |       |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -32,24 +32,24 @@
 
 ### 월간 승리요정 😇
 
-| URL                             | Descriptions                                                      | Token | 구현 여부 |
-|---------------------------------|-------------------------------------------------------------------|-------| ------- |
-| **GET** /statistics             | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                  | O     | |
-| **GET** /statistics/replies     | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)             | O     | |
-| **POST** /statistics/reply      | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)              | O     | |
-| **DELETE** /statistics/replies  | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)   | O     | |
-| **POST** /statistics/reply/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsreplyreplyidlike) | O     | |
-| **GET** /profiles               | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)            | O     | |
-| **GET** /statistics/week        | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                      | O     | |
+| URL                               | Descriptions                                                        | Token | 구현 여부 |
+|-----------------------------------|---------------------------------------------------------------------|-------|-------|
+| **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     |       |
+| **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     |       |
+| **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     |       |
+| **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     |       |
+| **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     |       |
+| **GET** /profiles                 | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     |       |
+| **GET** /statistics/week          | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
 
 ### 마이페이지 🧑‍💻
 
-| URL                             | Description                                                | Token | 구현 여부 |
-|---------------------------------|------------------------------------------------------------|-------| ------- |
-| **GET** /profile/details        | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)     | O     | |
-| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics)| O     | |
-| **GET** /profile/history/votes | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes) | O     | |
-| **GET** /profile/history/gifts | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts) | O     | |
+| URL                                       | Description                                                          | Token | 구현 여부 |
+|-------------------------------------------|----------------------------------------------------------------------|-------|-------|
+| **GET** /profile/details                  | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)               | O     |       |
+| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics) | O     |       |
+| **GET** /profile/history/votes            | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes)            | O     |       |
+| **GET** /profile/history/gifts            | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts)            | O     |       |
 
 ***
 
@@ -81,7 +81,7 @@ Authorization Bearer asdasdasdasdasd
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -148,7 +148,7 @@ PUT /profile/team
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -179,7 +179,7 @@ PUT /profile/details
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -311,19 +311,19 @@ GET /games/daily-replies?page=1&item=15
 "code": 200,
 "message": "정상적으로 처리되었습니다.",
 "data": [
-{
-"profile": {
-"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-"nickname": "삼성짱",
-"teamName": "삼성 라이온즈",
-"teamLogoUrl": "/teams/asdasd123sas.jpg"
-},
-"reply": {
-"replyId": 5,
-"comment": "언제 이기냐ㅠ",
-"likeCount": 30
-}
-}
+    {
+        "profile": {
+            "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+            "nickname": "삼성짱",
+            "teamName": "삼성 라이온즈",
+            "teamLogoUrl": "/teams/asdasd123sas.jpg"
+        },
+        "reply": {
+            "replyId": 5,
+            "comment": "언제 이기냐ㅠ",
+            "likeCount": 30
+        }
+    }
 ]
 }
 ```
@@ -353,7 +353,7 @@ POST /games/daily-reply
 {
   "code": 201,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -480,16 +480,16 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | rank           | Integer | 등 수         |
 | voteRatio      | Integer | 적중률         |
 | nickname       | String  | 닉네임         |
-| winFairyCount  | Integer | 승리요정 횟수    |
-| loseFairyCount | Integer | 패배요정 횟수    |
+| winFairyCount  | Integer | 승리요정 횟수     |
+| loseFairyCount | Integer | 패배요정 횟수     |
 | title          | String  | 한마디         |
 | teamLogoUrl    | String  | 팀 로고 url    |
 | `loseMembers`  | Array   | 패배요정 목록     |
 | rank           | Integer | 등 수         |
 | voteRatio      | Integer | 적중률         |
 | nickname       | String  | 닉네임         |
-| winFairyCount  | Integer | 승리요정 횟수    |
-| loseFairyCount | Integer | 패배요정 횟수    |
+| winFairyCount  | Integer | 승리요정 횟수     |
+| loseFairyCount | Integer | 패배요정 횟수     |
 | title          | String  | 한마디         |
 | teamLogoUrl    | String  | 팀 로고 url    |
 
@@ -527,7 +527,7 @@ GET /statistics
       ...
     ]
   }
-  ]
+]
 }
 ```
 
@@ -540,6 +540,7 @@ GET /statistics
 | Filed | Type    | Description              |
 |-------|---------|--------------------------|
 | page  | Integer | 페이지 번호 (Query Parameter) |
+| item  | Integer | 조회 건수 (Query Parameter) |
 
 **Response Parameters**
 
@@ -551,8 +552,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | profileImageUrl | String  | 프로필 이미지 url |
 | nickname        | String  | 닉네임         |
 | teamName        | String  | 팀명          |
-| teamImageUrl    | String  | 팀 로고 url    |
-| comment         | String  | 댓글          |
+| teamLogoUrl     | String  | 팀 로고 url    |
+| content         | String  | 댓글          |
 | like            | Integer | 좋아요 갯수      |
 
 **성공 예제**
@@ -564,14 +565,14 @@ GET /statistics/replies?page=1
 "code": 200,
 "message": "정상적으로 처리되었습니다.",
 "data": [
-"profile": [
-"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-"nickname": "삼성짱",
-"teamName": "삼성 라이온즈",
-"teamImageUrl": "/teams/asdasd123sas.jpg"
-],
-"comment": "언제 이기냐ㅠ",
-"like": 30
+    "profile": {
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
+        "teamLogoUrl": "/teams/asdasd123sas.jpg"
+    },
+    "content": "언제 이기냐ㅠ",
+    "like": 30
 ]
 }
 ```
@@ -584,7 +585,7 @@ GET /statistics/replies?page=1
 
 | Filed   | Type   | Description |
 |---------|--------|-------------|
-| comment | String | 댓글 내용       |
+| content | String | 댓글 내용       |
 
 **Response Parameters**
 
@@ -601,7 +602,7 @@ POST /statistics/reply
 {
   "code": 201,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -630,11 +631,11 @@ DELETE /statistics/replies/1
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
-### 월간 승리요정 댓글 좋아요 POST statistics/reply/{replyId}/like
+### 월간 승리요정 댓글 좋아요 POST statistics/replies/{replyId}/like
 
 **Request Parameters**
 
@@ -654,12 +655,12 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-POST /statistics/reply/1/like
+POST /statistics/replies/1/like
 
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": []
+  "data": null
 }
 ```
 
@@ -813,18 +814,18 @@ GET /profile/details
 마이페이지의 요정 횟수 통계를 조회하는 API입니다.
 
 | Filed | Type | Description |
-| ----- | ---- | ----------- |
+|-------|------|-------------|
 
 **Response Parameters**
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
-| Filed           | Type    | Description |
-|-----------------|---------|-------------|
-| fairyData | | 통계 내용 |
-| rank | Integer | 등 수 |
-| title | String | 승리요정/패배요정 등 수 정보 |
-| count | Integer | 횟수 |
+| Filed     | Type    | Description      |
+|-----------|---------|------------------|
+| fairyData |         | 통계 내용            |
+| rank      | Integer | 등 수              |
+| title     | String  | 승리요정/패배요정 등 수 정보 |
+| count     | Integer | 횟수               |
 
 **성공 예제**
 
@@ -835,10 +836,12 @@ GET /profile/history/fairy-statistics
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": [
-    "fairyData" : {
-      "rank" : 1,
-      "title" : "승리요정 1등",
-      "count" : 9
+    "fairyData"
+    :
+    {
+      "rank": 1,
+      "title": "승리요정 1등",
+      "count": 9
     },
     ...
   ]
@@ -851,22 +854,22 @@ GET /profile/history/fairy-statistics
 
 마이페이지의 요정 기록을 조회하는 API입니다.
 
-| Filed | Type | Description |
-| ----- | ---- | ----------- |
-| page | Integer | 페이지 번호 (Query Parameter) |
-| list | Integer | 건 수 (Query Parameter) |
+| Filed | Type    | Description              |
+|-------|---------|--------------------------|
+| page  | Integer | 페이지 번호 (Query Parameter) |
+| list  | Integer | 건 수 (Query Parameter)    |
 
 **Response Parameters**
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
-| Filed           | Type    | Description |
-|-----------------|---------|-------------|
-| fairyData | | 요정 정보 |
-| type | String | 승리요정/패배요정 구분 |
-| rank | Integer | 등 수 |
-| comment | String | 한마디 |
-| historyDate | Date | 날짜 |
+| Filed       | Type    | Description  |
+|-------------|---------|--------------|
+| fairyData   |         | 요정 정보        |
+| type        | String  | 승리요정/패배요정 구분 |
+| rank        | Integer | 등 수          |
+| comment     | String  | 한마디          |
+| historyDate | Date    | 날짜           |
 
 **성공 예제**
 
@@ -874,17 +877,17 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/votes?page=1&list=10
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    "fairyData" : {
-      "type" : "승리요정",
-      "rank" : 1,
-      "comment" : "한마디~",
-      "historyDate" : "2023-12-01"
-    },
-    ...
-  ]
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": [
+"fairyData": {
+"type": "승리요정",
+"rank": 1,
+"comment": "한마디~",
+"historyDate": "2023-12-01"
+},
+...
+]
 }
 ```
 
@@ -917,18 +920,18 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/gifts?page=1&list=10
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    "histories": [
-      {
-        "nickname": "닉네임",
-        "profileImageUrl": "/profile/asdasd123123.jpg",
-        "token": 3,
-        "takeDate": "2023.12.01"
-      },
-      ...
-    ]
-  ]
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": [
+"histories": [
+{
+"nickname": "닉네임",
+"profileImageUrl": "/profile/asdasd123123.jpg",
+"token": 3,
+"takeDate": "2023.12.01"
+},
+...
+]
+]
 }
 ```
