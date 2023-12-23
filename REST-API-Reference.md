@@ -34,11 +34,11 @@
 
 | URL                               | Descriptions                                                        | Token | 구현 여부 |
 |-----------------------------------|---------------------------------------------------------------------|-------|-------|
-| **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     |       |
-| **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     |       |
-| **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     |       |
-| **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     |       |
-| **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     |       |
+| **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O |
+| **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O |
+| **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O |
+| **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O |
+| **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O |
 | **GET** /profiles                 | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     |       |
 | **GET** /statistics/week          | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
 
