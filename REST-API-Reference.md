@@ -25,10 +25,10 @@
 
 ### 채팅방 👨‍👩‍👧‍👦
 
-| URL                 | Descriptions                      | Token |
-|---------------------|-----------------------------------|-------|
-| **WS** /games/chat  | [채팅](#채팅-ws-gamesgameIdchat)      | O     |
-| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     |
+| URL                 | Descriptions                      | Token | 구현 여부 |
+|---------------------|-----------------------------------|-------|---------|
+| **WS** /games/chat  | [채팅](#채팅-ws-gamesgameIdchat)      | O     | |
+| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     | |
 
 ### 월간 승리요정 😇
 
@@ -39,15 +39,15 @@
 | **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O |
 | **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O |
 | **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O |
-| **GET** /profiles                 | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     |       |
+| **GET** /profiles                 | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O |
 | **GET** /statistics/week          | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
 
 ### 마이페이지 🧑‍💻
 
 | URL                                       | Description                                                          | Token | 구현 여부 |
 |-------------------------------------------|----------------------------------------------------------------------|-------|-------|
-| **GET** /profile/details                  | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)               | O     |       |
-| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics) | O     |       |
+| **GET** /profile/details                  | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)               | O     | O |
+| **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics) | O     | O |
 | **GET** /profile/history/votes            | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes)            | O     |       |
 | **GET** /profile/history/gifts            | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts)            | O     |       |
 
