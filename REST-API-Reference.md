@@ -165,7 +165,7 @@ PUT /profile/team
 | nickname        | String | 닉네임         |
 | comment         | String | 한마디         |
 
-<img width="1279" alt="프로필 수정 요청 예시" src="https://github.com/Team-TMB/backend/assets/53041717/dbde32f7-4c3e-4f40-8819-701eb1f2418f">
+<img width="1286" alt="프로필 수정 요청 예시" src="https://github.com/Team-TMB/backend/assets/53041717/e7f767d7-d51c-48c4-938b-050803ad2367">
 
 
 **Response Parameters**
