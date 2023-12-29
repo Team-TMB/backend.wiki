@@ -160,9 +160,13 @@ PUT /profile/team
 
 | Filed           | Type   | Description |
 |-----------------|--------|-------------|
-| profileImageUrl | String | 프로필 이미지 url |
+| profileImage | File | 프로필 이미지 파일 (form-data) |
+| data | JSON | form-data Text application/json |
 | nickname        | String | 닉네임         |
 | comment         | String | 한마디         |
+
+<img width="1279" alt="프로필 수정 요청 예시" src="https://github.com/Team-TMB/backend/assets/53041717/dbde32f7-4c3e-4f40-8819-701eb1f2418f">
+
 
 **Response Parameters**
 
