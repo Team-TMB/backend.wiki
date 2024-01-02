@@ -102,7 +102,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 |--------------|---------|-------------|
 | teamId       | Integer | 팀 ID        |
 | teamName     | String  | 팀 명         |
-| teamImageUrl | String  | 팀 로고 url    |
 
 **성공 예제**
 
@@ -115,8 +114,7 @@ GET /teams
   "data": [
     {
       "teamId": 1,
-      "teamName": "한화 이글스",
-      "teamImageUrl": "/teams/asasdasda2311.jpg"
+      "teamName": "한화 이글스"
     },
     ...
   ]
@@ -209,11 +207,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | homeTeam    |        | 홈 팀 정보      |
 | teamName    | String | 팀 명         |
 | voteRatio   | String | 투표율         |
-| teamLogoUrl | String | 팀 로고 url    |
 | awayTeam    |        | 어웨이 팀 정보    |
 | teamName    | String | 팀 명         |
 | voteRatio   | String | 투표율         |
-| teamLogoUrl | String | 팀 로고 url    |
 | gameTime    | String | 경기 시작 시간    |
 | status      | String | 경기 상태       |
 
@@ -231,13 +227,11 @@ GET /games
         "gameId": 1,
         "homeTeam": {
           "teamName": "기아 타이거즈",
-          "voteRatio": "65%",
-          "teamLogoUrl": "/team/asdasdasd12323.jpg"
+          "voteRatio": "65%"
         },
         "awayTeam": {
           "teamName": "한화 이글스",
-          "voteRatio": "35%",
-          "teamLogoUrl": "/team/sd12a31234a.jpg"
+          "voteRatio": "35%"
         },
         "gameTime": "14:00",
         "status": "진행중"
@@ -300,8 +294,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | profileImageUrl | String  | 프로필 이미지 url |
 | nickname        | String  | 닉네임         |
 | teamName        | String  | 팀명          |
-| teamLogoUrl     | String  | 팀 로고 url    |
-| reply           |         | 댓글 정보       |
+| `reply`           |         | 댓글 정보       |
 | replyId         | Long    | 댓글 ID       |
 | comment         | String  | 댓글 내용       |
 | likeCount       | Integer | 좋아요 갯수      |
@@ -320,7 +313,6 @@ GET /games/daily-replies?page=1&item=15
             "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
             "nickname": "삼성짱",
             "teamName": "삼성 라이온즈",
-            "teamLogoUrl": "/teams/asdasd123sas.jpg"
         },
         "reply": {
             "replyId": 5,
@@ -487,7 +479,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | winFairyCount  | Integer | 승리요정 횟수     |
 | loseFairyCount | Integer | 패배요정 횟수     |
 | title          | String  | 한마디         |
-| teamLogoUrl    | String  | 팀 로고 url    |
 | `loseMembers`  | Array   | 패배요정 목록     |
 | rank           | Integer | 등 수         |
 | voteRatio      | Integer | 적중률         |
@@ -495,7 +486,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | winFairyCount  | Integer | 승리요정 횟수     |
 | loseFairyCount | Integer | 패배요정 횟수     |
 | title          | String  | 한마디         |
-| teamLogoUrl    | String  | 팀 로고 url    |
 
 **성공 예제**
 
@@ -514,7 +504,6 @@ GET /statistics
         "winFairyCount": 10,
         "loseFairyCount": 2,
         "title": "한마디~"
-        "teamLogoUrl": "/team/asdasdsa123.jpg"
       },
       ...
     ],
@@ -526,7 +515,6 @@ GET /statistics
         "winFairyCount": 1,
         "loseFairyCount": 4,
         "title": "ㅠㅠ"
-        "teamLogoUrl": "/team/asdasdsa123.jpg"
       },
       ...
     ]
@@ -556,7 +544,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | profileImageUrl | String  | 프로필 이미지 url |
 | nickname        | String  | 닉네임         |
 | teamName        | String  | 팀명          |
-| teamLogoUrl     | String  | 팀 로고 url    |
 | content         | String  | 댓글          |
 | like            | Integer | 좋아요 갯수      |
 
@@ -572,8 +559,7 @@ GET /statistics/replies?page=1
     "profile": {
         "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
         "nickname": "삼성짱",
-        "teamName": "삼성 라이온즈",
-        "teamLogoUrl": "/teams/asdasd123sas.jpg"
+        "teamName": "삼성 라이온즈"
     },
     "content": "언제 이기냐ㅠ",
     "like": 30
@@ -869,7 +855,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed       | Type    | Description  |
 |-------------|---------|--------------|
-| fairyData   |         | 요정 정보        |
 | type        | String  | 승리요정/패배요정 구분 |
 | rank        | Integer | 등 수          |
 | comment     | String  | 한마디          |
@@ -881,17 +866,17 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/votes?page=1&list=10
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": [
-"fairyData": {
-"type": "승리요정",
-"rank": 1,
-"comment": "한마디~",
-"historyDate": "2023-12-01"
-},
-...
-]
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    {
+      "type": "승리요정",
+      "rank": 1,
+      "comment": "한마디~",
+      "historyDate": "2023-12-01"
+    },
+    ...
+  }
 }
 ```
 
@@ -912,7 +897,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
-| histories       | Array   | 선물내역 정보     |
 | nickname        | String  | 닉네임         |
 | profileImageUrl | String  | 프로필 이미지 url |
 | token           | Integer | 선물한 토큰 갯수   |
@@ -924,18 +908,16 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/gifts?page=1&list=10
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": [
-"histories": [
-{
-"nickname": "닉네임",
-"profileImageUrl": "/profile/asdasd123123.jpg",
-"token": 3,
-"takeDate": "2023.12.01"
-},
-...
-]
-]
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    {
+      "nickname": "닉네임",
+      "profileImageUrl": "/profile/asdasd123123.jpg",
+      "token": 3,
+      "takeDate": "2023.12.01"
+    },
+    ...
+  }
 }
 ```
