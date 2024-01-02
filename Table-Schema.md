@@ -1,5 +1,5 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/7fbc3cdb-2caa-4a18-b32b-c931023778dd)
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/a5793c59-f50f-4b81-872e-3c5e4947ce18)
 
 
 ---
@@ -98,7 +98,9 @@ create table monthly_fairy(
     fairy_rank int not null,
     vote_ratio int not null,
     member_id bigint not null,
-	foreign key(member_id) references member(member_id)
+    created_at datetime not null default current_timestamp,
+    modified_at datetime,
+    foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table reply(
