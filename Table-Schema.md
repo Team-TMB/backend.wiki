@@ -1,5 +1,6 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/863d2ef1-8a4c-45f4-be0b-3fa26bc52708)
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/7fbc3cdb-2caa-4a18-b32b-c931023778dd)
+
 
 ---
 
@@ -10,7 +11,6 @@ create table team (
     team_id int auto_increment primary key,
     name varchar(30) unique not null,
     short_name varchar(10) unique not null,
-    logo_url varchar(200),
     color varchar(16),
     created_at datetime not null default current_timestamp,
     modified_at datetime
