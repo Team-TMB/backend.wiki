@@ -48,8 +48,8 @@
 |-------------------------------------------|----------------------------------------------------------------------|-------|-------|
 | **GET** /profile/details                  | [마이페이지 프로필 정보 조회](#마이페이지-프로필-정보-조회-get-profiledetails)               | O     | O |
 | **GET** /profile/history/fairy-statistics | [마이페이지 요정 통계 조회](#마이페이지-요정-통계-조회-get-profilehistoryfairy-statistics) | O     | O |
-| **GET** /profile/history/votes            | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes)            | O     |       |
-| **GET** /profile/history/gifts            | [마이페이지 선물 기록 조회](#마이페이지-선물-기록-조회-get-profilehistorygifts)            | O     |       |
+| **GET** /profile/history/votes            | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes)            | O     | O |
+| **GET** /profile/history/gifts            | [마이페이지 선물내역 조회](#마이페이지-선물내역-조회-get-profilehistorygifts)            | O     | O |
 
 ***
 
