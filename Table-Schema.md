@@ -1,6 +1,5 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/a5793c59-f50f-4b81-872e-3c5e4947ce18)
-
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/6c2343ac-e7ef-4735-a268-c12535e88c36)
 
 ---
 
@@ -104,13 +103,15 @@ create table monthly_fairy(
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table reply(
-	reply_id bigint auto_increment primary key,
+    reply_id bigint auto_increment primary key,
     member_id bigint not null,
     content varchar(1000) not null,
     reply_type varchar(10) not null,
+    parent_reply_id bigint,
     created_at datetime not null default current_timestamp,
     modified_at datetime,
-    foreign key(member_id) references member(member_id)
+    foreign key(member_id) references member(member_id),
+    foreign key(parent_reply_id) references reply(reply_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table reply_like(
