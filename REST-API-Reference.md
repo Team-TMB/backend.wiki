@@ -19,7 +19,7 @@
 |----------------------------------|----------------------------------------------------------------------|-------|-------|
 | **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     |  O     |
 | **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     |       |
-| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     |      |
+| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     |    O  |
 | **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     |    O   |
 | **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     |    O   |
 
