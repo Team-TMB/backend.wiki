@@ -298,6 +298,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | replyId         | Long    | 댓글 ID       |
 | comment         | String  | 댓글 내용       |
 | likeCount       | Integer | 좋아요 갯수      |
+| createdAt| LocalDateTime| 댓글 작성일      |
 
 **성공 예제**
 
@@ -307,8 +308,9 @@ GET /games/daily-replies?page=1&item=15
 {
 "code": 200,
 "message": "정상적으로 처리되었습니다.",
-"data": [
-    {
+"data": {
+   "content": [
+      {
         "profile": {
             "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
             "nickname": "삼성짱",
@@ -317,10 +319,12 @@ GET /games/daily-replies?page=1&item=15
         "reply": {
             "replyId": 5,
             "comment": "언제 이기냐ㅠ",
-            "likeCount": 30
+            "likeCount": 30,
+            "createdAt": "2024-01-10 17:22:04"
         }
-    }
-]
+      }
+   ]
+}
 }
 ```
 
