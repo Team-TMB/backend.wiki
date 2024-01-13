@@ -202,7 +202,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed   | Type    | Description                   |
 |---------|---------|-------------------------------|
-| isExist | Boolean | 중복여부 (true : 중복 / false : 가능) |
+| exist | Boolean | 중복여부 (true : 중복 / false : 가능) |
 
 **성공 예제**
 
@@ -213,7 +213,7 @@ PUT /profile/details
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": {
-    "isExist" : true
+    "exist" : true
   }
 }
 ```
