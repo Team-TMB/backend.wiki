@@ -6,12 +6,13 @@
 
 ### 로그인 🔑
 
-| URL                      | Descriptions                                                  | Token | 구현 여부 |
-|--------------------------|---------------------------------------------------------------|-------|-------|
-| **POST** /login          | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
-| **GET** /teams           | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
-| **PUT** /profile/team    | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
-| **PUT** /profile/details | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
+| URL                             | Descriptions                                                  | Token | 구현 여부 |
+|---------------------------------|---------------------------------------------------------------|-------|-------|
+| **POST** /login                 | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
+| **GET** /teams                  | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
+| **PUT** /profile/team           | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
+| **PUT** /profile/details        | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
+| **GET** /profile/nickname-check | [닉네임 중복확인](#닉네임-중복확인-get-profilenickname-check)               |
 
 ### 오늘의 승부 예측 ⚾️
 
@@ -182,6 +183,38 @@ PUT /profile/details
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": null
+}
+```
+
+### 닉네임 중복확인 GET profile/nickname-check
+
+**Request Parameters**
+
+닉네임 중복확인 체크하는 API입니다.
+
+| Filed    | Type   | Description |
+|----------|--------|-------------|
+| nickname | String | 닉네임         |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed   | Type    | Description                   |
+|---------|---------|-------------------------------|
+| isExist | Boolean | 중복여부 (true : 중복 / false : 가능) |
+
+**성공 예제**
+
+```json
+PUT /profile/details
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "isExist" : true
+  }
 }
 ```
 
@@ -831,11 +864,11 @@ GET /profile/details
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
-| Filed     | Type    | Description      |
-|-----------|---------|------------------|
-| rank      | Integer | 등 수              |
-| title     | String  | 승리요정/패배요정 등 수 정보 |
-| count     | Integer | 횟수               |
+| Filed | Type    | Description      |
+|-------|---------|------------------|
+| rank  | Integer | 등 수              |
+| title | String  | 승리요정/패배요정 등 수 정보 |
+| count | Integer | 횟수               |
 
 **성공 예제**
 
@@ -884,17 +917,17 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/votes?page=1&item=10
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    {
-        "type": "승리요정",
-        "rank": 1,
-        "comment": "한마디~",
-        "historyDate": "2023-12-01"
-    },
-  ...
-  ]
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": [
+{
+"type": "승리요정",
+"rank": 1,
+"comment": "한마디~",
+"historyDate": "2023-12-01"
+},
+...
+]
 }
 ```
 
@@ -926,16 +959,16 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /profile/history/gifts?page=1&item=10
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    {
-      "nickname": "닉네임",
-      "profileImageUrl": "/profile/asdasd123123.jpg",
-      "token": 3,
-      "takeDate": "2023.12.01"
-    },
-    ...
-  ]
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": [
+{
+"nickname": "닉네임",
+"profileImageUrl": "/profile/asdasd123123.jpg",
+"token": 3,
+"takeDate": "2023.12.01"
+},
+...
+]
 }
 ```
