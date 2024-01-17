@@ -244,11 +244,13 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | gameId    | Long   | 게임 ID       |
 | homeTeam  |        | 홈 팀 정보     |
 | teamName  | String | 팀 명         |
+| teamShortName  | String | 팀 Short명         |
 | score     | Integer| 홈 팀 스코어  |
 | voteRatio | String | 투표율         |
 | id | Integer| 홈 팀 ID      |
 | awayTeam  |        | 어웨이 팀 정보    |
 | teamName  | String | 팀 명         |
+| teamShortName  | String | 팀 Short명         
 | score     | Integer| 어웨이  팀 스코어  |
 | voteRatio | String | 투표율         |
 | id | Integer| 홈 팀 ID      |
@@ -267,13 +269,15 @@ GET /games
       {
         "gameId": 1,
          "homeTeam": {
-              "teamName": "두산",
+              "teamName": "두산 베어스",
+              "teamShortName": "두산",
               "score": 1,
               "voteRatio": 60,
               "id": 5
         },
         "awayTeam": {
-              "teamName": "롯데",
+              "teamName": "롯데 자이언츠",
+              "teamShortName": "롯데",
               "score": 6,
               "voteRatio": 40,
               "id": 7
