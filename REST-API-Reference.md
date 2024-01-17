@@ -12,7 +12,7 @@
 | **GET** /teams                  | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
 | **PUT** /profile/team           | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
 | **PUT** /profile/details        | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
-| **GET** /profile/nickname-check | [닉네임 중복확인](#닉네임-중복확인-get-profilenickname-check)               |
+| **GET** /profile/nickname-check | [닉네임 중복확인](#닉네임-중복확인-get-profilenickname-check)               | O | O |
 
 ### 오늘의 승부 예측 ⚾️
 
@@ -38,7 +38,7 @@
 |-----------------------------------|---------------------------------------------------------------------|-------|-------|
 | **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O     |
 | **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
-| **GET** /statistics/replies/sub   | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     |       |
+| **GET** /statistics/replies/sub   | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
 | **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
 | **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
 | **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
