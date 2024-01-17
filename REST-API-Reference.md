@@ -19,11 +19,14 @@
 | URL                              | Descriptions                                                          | Token | 구현 여부 |
 |----------------------------------|-----------------------------------------------------------------------|-------|-------|
 | **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                 | O     | O     |
-| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     |       |
+| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     |    O   |
+| **PUT** /voteUpdate/{gameId}     | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     |    O   |
+| **DELETE** /voteDelete/{gameId}  | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)              | O     |    O   |
 | **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
 | **GET** /games/daily-replies/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     |       |
 | **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
 | **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
+
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -237,14 +240,18 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed     | Type   | Description |
 |-----------|--------|-------------|
-| `games`   | Array  | 경기 목록       |
+| `games`   | Array  | 경기 목록     |
 | gameId    | Long   | 게임 ID       |
-| homeTeam  |        | 홈 팀 정보      |
+| homeTeam  |        | 홈 팀 정보     |
 | teamName  | String | 팀 명         |
+| score     | Integer| 홈 팀 스코어  |
 | voteRatio | String | 투표율         |
+| id | Integer| 홈 팀 ID      |
 | awayTeam  |        | 어웨이 팀 정보    |
 | teamName  | String | 팀 명         |
+| score     | Integer| 어웨이  팀 스코어  |
 | voteRatio | String | 투표율         |
+| id | Integer| 홈 팀 ID      |
 | gameTime  | String | 경기 시작 시간    |
 | status    | String | 경기 상태       |
 
@@ -256,27 +263,31 @@ GET /games
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
-  "data": {
-    "games": [
+  "data": [
       {
         "gameId": 1,
-        "homeTeam": {
-          "teamName": "기아 타이거즈",
-          "voteRatio": "65%"
+         "homeTeam": {
+              "teamName": "두산",
+              "score": 1,
+              "voteRatio": 60,
+              "id": 5
         },
         "awayTeam": {
-          "teamName": "한화 이글스",
-          "voteRatio": "35%"
+              "teamName": "롯데",
+              "score": 6,
+              "voteRatio": 40,
+              "id": 7
         },
-        "gameTime": "14:00",
-        "status": "진행중"
+        "gameTime": "2024-01-17 14:00:00",
+        "status": "PROGRESS"
       },
       ...
-    ]
-  }
+    
   ]
+  
 }
 ```
+
 
 ### 오늘의 승부예측 투표 POST games/{gameId}/vote
 
@@ -307,6 +318,69 @@ POST /games/1/vote
   "data": []
 }
 ```
+
+
+
+### 오늘의 승부예측 투표 변경 PUT games/voteUpdate/{gameId}
+
+**Request Parameters**
+
+오늘의 승부예측 페이지에서 승부예측 투표 변경하는 API입니다.
+
+| Filed  | Type | Description           |
+|--------|------|-----------------------|
+| gameId | Long | 게임 ID (Path Variable) |
+| teamId | Long | 투표한 팀 ID             |
+
+**Response Parameters**
+
+HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+PUT/games/voteUpdate/1
+
+{
+  "code": 201,
+  "message": "정상적으로 처리되었습니다.",
+  "data": []
+}
+```
+
+
+### 오늘의 승부예측 투표 취소 DELETE games/voteDelete/{gameId}
+
+**Request Parameters**
+
+오늘의 승부예측 페이지에서 승부예측 투표 취소하는 API입니다.
+
+| Filed  | Type | Description           |
+|--------|------|-----------------------|
+| gameId | Long | 게임 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+DELETE /games/voteDelete/1
+
+{
+  "code": 201,
+  "message": "정상적으로 처리되었습니다.",
+  "data": []
+}
+```
+
 
 ### 오늘의 승부예측 댓글 조회 GET games/daily-replies
 
