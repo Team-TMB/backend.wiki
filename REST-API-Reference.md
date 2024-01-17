@@ -16,13 +16,14 @@
 
 ### 오늘의 승부 예측 ⚾️
 
-| URL                              | Descriptions                                                         | Token | 구현 여부 |
-|----------------------------------|----------------------------------------------------------------------|-------|-------|
-| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                | O     | O     |
-| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                     | O     |       |
-| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)             | O     | O     |
-| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)              | O     | O     |
-| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike) | O     | O     |
+| URL                              | Descriptions                                                          | Token | 구현 여부 |
+|----------------------------------|-----------------------------------------------------------------------|-------|-------|
+| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                 | O     | O     |
+| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     |       |
+| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
+| **GET** /games/daily-replies/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     |       |
+| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
+| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -37,6 +38,7 @@
 |-----------------------------------|---------------------------------------------------------------------|-------|-------|
 | **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O     |
 | **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
+| **GET** /statistics/replies/sub   | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     |       |
 | **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
 | **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
 | **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
@@ -200,8 +202,8 @@ PUT /profile/details
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
-| Filed   | Type    | Description                   |
-|---------|---------|-------------------------------|
+| Filed | Type    | Description                   |
+|-------|---------|-------------------------------|
 | exist | Boolean | 중복여부 (true : 중복 / false : 가능) |
 
 **성공 예제**
@@ -213,7 +215,7 @@ PUT /profile/details
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": {
-    "exist" : true
+    "exist": true
   }
 }
 ```
@@ -310,7 +312,7 @@ POST /games/1/vote
 
 **Request Parameters**
 
-오늘의 승부예측 페이지의 댓글을 조회하는 API입니다.
+오늘의 승부예측 페이지의 댓글을 조회하는 API입니다.
 
 | Filed | Type    | Description                   |
 |-------|---------|-------------------------------|
@@ -339,26 +341,83 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /games/daily-replies?page=1&item=15
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": {
-"content": [
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "content": [
+    {
+      "profile": {
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
+      },
+      "reply": {
+        "replyId": 5,
+        "comment": "언제 이기냐ㅠ",
+        "likeCount": 30,
+        "createdAt": "2024-01-10 17:22:04"
+      }
+    },
+    ...
+    ]
+  }
+}
+```
+
+### 오늘의 승부예측 대댓글 조회 GET games/daily-replies/{replyId}/sub
+
+**Request Parameters**
+
+오늘의 승부예측 페이지의 대댓글을 조회하는 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type          | Description |
+|-----------------|---------------|-------------|
+| `profile`       |               | 프로필 정보      |
+| profileImageUrl | String        | 프로필 이미지 url |
+| nickname        | String        | 닉네임         |
+| teamName        | String        | 팀명          |
+| `reply`         |               | 댓글 정보       |
+| replyId         | Long          | 댓글 ID       |
+| comment         | String        | 댓글 내용       |
+| likeCount       | Integer       | 좋아요 갯수      |
+| createdAt       | LocalDateTime | 댓글 작성일      |
+
+**성공 예제**
+
+```json
+GET /games/daily-replies/{
+  replyId
+}/sub
+
 {
-"profile": {
-"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-"nickname": "삼성짱",
-"teamName": "삼성 라이온즈",
-},
-"reply": {
-"replyId": 5,
-"comment": "언제 이기냐ㅠ",
-"likeCount": 30,
-"createdAt": "2024-01-10 17:22:04"
-}
-},
-...
-]
-}
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "content": [
+      {
+        "profile": {
+          "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+          "nickname": "삼성짱",
+          "teamName": "삼성 라이온즈"
+        },
+        "reply": {
+          "replyId": 5,
+          "comment": "언제 이기냐ㅠ",
+          "likeCount": 30,
+          "createdAt": "2024-01-10 17:22:04"
+        }
+      },
+      ...
+    ]
+  }
 }
 ```
 
@@ -569,12 +628,12 @@ GET /statistics
 
 **Request Parameters**
 
-월간 승리요정 페이지의 댓글 조회하는 API입니다.
+월간 승리요정 페이지의 댓글을 조회하는 API입니다.
 
-| Filed | Type    | Description              |
-|-------|---------|--------------------------|
-| page  | Integer | 페이지 번호 (Query Parameter) |
-| item  | Integer | 조회 건수 (Query Parameter)  |
+| Filed | Type    | Description                   |
+|-------|---------|-------------------------------|
+| page  | Integer | 페이지 번호 (Query Parameter)      |
+| item  | Integer | 페이지별 조회 건 수 (Query Parameter) |
 
 **Response Parameters**
 
@@ -595,27 +654,82 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /statistics/replies
+GET /statistics/replies?page=1&item=15
 
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": {
     "content": [
-      {
-        "profile": {
-          "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-          "nickname": "삼성짱",
-          "teamName": "삼성 라이온즈"
-        },
-        "reply": {
-          "replyId": 5,
-          "comment": "언제 이기냐ㅠ",
-          "likeCount": 30,
-          "createdAt": "2024-01-10 17:22:04"
-        }
+    {
+      "profile": {
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
       },
-      ...
+      "reply": {
+        "replyId": 5,
+        "comment": "언제 이기냐ㅠ",
+        "likeCount": 30,
+        "createdAt": "2024-01-10 17:22:04"
+      }
+    },
+    ...
+    ]
+  }
+}
+```
+
+### 월간 승리요정 대댓글 조회 GET statistics/replies/{replyId}/sub
+
+**Request Parameters**
+
+월간 승리요정 페이지의 대댓글을 조회하는 API입니다.
+
+| Filed | Type    | Description                   |
+|-------|---------|-------------------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed           | Type          | Description |
+|-----------------|---------------|-------------|
+| `profile`       |               | 프로필 정보      |
+| profileImageUrl | String        | 프로필 이미지 url |
+| nickname        | String        | 닉네임         |
+| teamName        | String        | 팀명          |
+| `reply`         |               | 댓글 정보       |
+| replyId         | Long          | 댓글 ID       |
+| comment         | String        | 댓글 내용       |
+| likeCount       | Integer       | 좋아요 갯수      |
+| createdAt       | LocalDateTime | 댓글 작성일      |
+
+**성공 예제**
+
+```json
+GET /games/daily-replies/{replyId}/sub
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "content": [
+    {
+      "profile": {
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
+      },
+      "reply": {
+        "replyId": 5,
+        "comment": "언제 이기냐ㅠ",
+        "likeCount": 30,
+        "createdAt": "2024-01-10 17:22:04"
+      }
+    },
+    ...
     ]
   }
 }
