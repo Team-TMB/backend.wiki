@@ -24,9 +24,9 @@
 | **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
 | **DELETE** /voteDelete/{gameId}           | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)        | O     | O     |
 | **GET** /games/daily-replies              | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
-| **GET** /games/daily-replies{replyId}/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     |       |
+| **GET** /games/daily-replies{replyId}/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     | O      |
 | **POST** /games/daily-reply               | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
-| **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     |       |
+| **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     | O      |
 | **POST** /games/daily-reply/like          | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
 
 ### 채팅방 👨‍👩‍👧‍👦
@@ -44,7 +44,7 @@
 | **GET** /statistics/replies               | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
 | **GET** /statistics/replies/{replyId}/sub | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
 | **POST** /statistics/reply                | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
-| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     |       |
+| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     | O      |
 | **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
 | **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
 | **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
