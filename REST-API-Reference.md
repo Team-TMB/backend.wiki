@@ -6,28 +6,28 @@
 
 ### 로그인 🔑
 
-| URL                             | Descriptions                                                  | Token | 구현 여부 |
-|---------------------------------|---------------------------------------------------------------|-------|-------|
-| **POST** /login                 | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
-| **POST**/oauth2/authorization | [소셜 로그인](#소셜-로그인-post-oauth2authorization) | X | |
-| **GET** /teams                  | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
-| **PUT** /profile/team           | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
-| **PUT** /profile/details        | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
-| **GET** /profile/nickname-check | [닉네임 중복확인](#닉네임-중복확인-get-profilenickname-check)               | O | O |
+| URL                                    | Descriptions                                                  | Token | 구현 여부 |
+|----------------------------------------|---------------------------------------------------------------|-------|-------|
+| **POST** /login                        | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
+| /oauth2/authorization/{registrationId} | [소셜 로그인](#소셜-로그인-oauth2authorizationregistrationId)           | X     | O     |
+| **GET** /teams                         | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
+| **PUT** /profile/team                  | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
+| **PUT** /profile/details               | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
+| **GET** /profile/nickname-check        | [닉네임 중복확인](#닉네임-중복확인-get-profilenickname-check)               | O     | O     |
 
 ### 오늘의 승부 예측 ⚾️
 
-| URL                              | Descriptions                                                          | Token | 구현 여부 |
-|----------------------------------|-----------------------------------------------------------------------|-------|-------|
-| **GET** /games                   | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                 | O     | O     |
-| **POST** /games/vote             | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     |    O   |
-| **PUT** /voteUpdate/{gameId}     | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     |    O   |
-| **DELETE** /voteDelete/{gameId}  | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)              | O     |    O   |
-| **GET** /games/daily-replies     | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
-| **GET** /games/daily-replies/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     |       |
-| **POST** /games/daily-reply      | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
-| **POST** /games/daily-reply/like | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
-
+| URL                                       | Descriptions                                                          | Token | 구현 여부 |
+|-------------------------------------------|-----------------------------------------------------------------------|-------|-------|
+| **GET** /games                            | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)                                 | O     | O     |
+| **POST** /games/vote                      | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     | O     |
+| **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
+| **DELETE** /voteDelete/{gameId}           | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)        | O     | O     |
+| **GET** /games/daily-replies              | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
+| **GET** /games/daily-replies{replyId}/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     |       |
+| **POST** /games/daily-reply               | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
+| **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     |       |
+| **POST** /games/daily-reply/like          | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -38,16 +38,17 @@
 
 ### 월간 승리요정 😇
 
-| URL                               | Descriptions                                                        | Token | 구현 여부 |
-|-----------------------------------|---------------------------------------------------------------------|-------|-------|
-| **GET** /statistics               | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O     |
-| **GET** /statistics/replies       | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
-| **GET** /statistics/replies/sub   | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
-| **POST** /statistics/reply        | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
-| **DELETE** /statistics/replies    | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
-| **POST** /statistics/replies/like | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
-| **GET** /profiles                 | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
-| **GET** /statistics/week          | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
+| URL                                       | Descriptions                                                        | Token | 구현 여부 |
+|-------------------------------------------|---------------------------------------------------------------------|-------|-------|
+| **GET** /statistics                       | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O     |
+| **GET** /statistics/replies               | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
+| **GET** /statistics/replies/{replyId}/sub | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
+| **POST** /statistics/reply                | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
+| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     |       |
+| **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
+| **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
+| **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
+| **GET** /statistics/week                  | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
 
 ### 마이페이지 🧑‍💻
 
@@ -89,6 +90,43 @@ Authorization Bearer asdasdasdasdasd
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": null
+}
+```
+
+### 소셜 로그인 oauth2/authorization/{registrationId}
+
+**Request Parameters**
+
+소셜 로그인 API입니다.
+
+| Filed          | Type   | Description                  |
+|----------------|--------|------------------------------|
+| registrationId | String | 소셜 타입 [google, naver, kakao] |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+Redirect URI : /login/oauth2/code/{registrationId}
+
+| Filed         | Type    | Description                             |
+|---------------|---------|-----------------------------------------|
+| Authorization | String  | 응답 헤더에 담깁니다!!                           |
+| newMember     | boolean | 신규 회원 여부 (true : 신규 회원 / false : 기존 회원) |
+
+**성공 예제**
+
+```json
+/login/oauth2/code/{
+  registrationId
+}
+Authorization Bearer asdasdasdasdasd
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "newMember": true
+  }
 }
 ```
 
@@ -239,24 +277,24 @@ PUT /profile/details
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
-| Filed     | Type   | Description |
-|-----------|--------|-------------|
-| `games`   | Array  | 경기 목록     |
-| gameId    | Long   | 게임 ID       |
-| homeTeam  |        | 홈 팀 정보     |
-| teamName  | String | 팀 명         |
-| teamShortName  | String | 팀 Short명         |
-| score     | Integer| 홈 팀 스코어  |
-| voteRatio | String | 투표율         |
-| id | Integer| 홈 팀 ID      |
-| awayTeam  |        | 어웨이 팀 정보    |
-| teamName  | String | 팀 명         |
-| teamShortName  | String | 팀 Short명         
-| score     | Integer| 어웨이  팀 스코어  |
-| voteRatio | String | 투표율         |
-| id | Integer| 홈 팀 ID      |
-| gameTime  | String | 경기 시작 시간    |
-| status    | String | 경기 상태       |
+| Filed         | Type    | Description |
+|---------------|---------|-------------|
+| `games`       | Array   | 경기 목록       |
+| gameId        | Long    | 게임 ID       |
+| homeTeam      |         | 홈 팀 정보      |
+| teamName      | String  | 팀 명         |
+| teamShortName | String  | 팀 Short명    |
+| score         | Integer | 홈 팀 스코어     |
+| voteRatio     | String  | 투표율         |
+| id            | Integer | 홈 팀 ID      |
+| awayTeam      |         | 어웨이 팀 정보    |
+| teamName      | String  | 팀 명         |
+| teamShortName | String  | 팀 Short명    
+| score         | Integer | 어웨이  팀 스코어  |
+| voteRatio     | String  | 투표율         |
+| id            | Integer | 홈 팀 ID      |
+| gameTime      | String  | 경기 시작 시간    |
+| status        | String  | 경기 상태       |
 
 **성공 예제**
 
@@ -267,32 +305,29 @@ GET /games
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": [
-      {
-        "gameId": 1,
-         "homeTeam": {
-              "teamName": "두산 베어스",
-              "teamShortName": "두산",
-              "score": 1,
-              "voteRatio": 60,
-              "id": 5
-        },
-        "awayTeam": {
-              "teamName": "롯데 자이언츠",
-              "teamShortName": "롯데",
-              "score": 6,
-              "voteRatio": 40,
-              "id": 7
-        },
-        "gameTime": "2024-01-17 14:00:00",
-        "status": "PROGRESS"
+    {
+      "gameId": 1,
+      "homeTeam": {
+        "teamName": "두산 베어스",
+        "teamShortName": "두산",
+        "score": 1,
+        "voteRatio": 60,
+        "id": 5
       },
-      ...
-    
+      "awayTeam": {
+        "teamName": "롯데 자이언츠",
+        "teamShortName": "롯데",
+        "score": 6,
+        "voteRatio": 40,
+        "id": 7
+      },
+      "gameTime": "2024-01-17 14:00:00",
+      "status": "PROGRESS"
+    },
+    ...
   ]
-  
 }
 ```
-
 
 ### 오늘의 승부예측 투표 POST games/{gameId}/vote
 
@@ -324,8 +359,6 @@ POST /games/1/vote
 }
 ```
 
-
-
 ### 오늘의 승부예측 투표 변경 PUT games/voteUpdate/{gameId}
 
 **Request Parameters**
@@ -335,7 +368,7 @@ POST /games/1/vote
 | Filed  | Type | Description           |
 |--------|------|-----------------------|
 | gameId | Long | 게임 ID (Path Variable) |
-| teamId | Long | 투표한 팀 ID             |
+| teamId | Long | 투표한 팀 ID              |
 
 **Response Parameters**
 
@@ -355,7 +388,6 @@ PUT/games/voteUpdate/1
   "data": []
 }
 ```
-
 
 ### 오늘의 승부예측 투표 취소 DELETE games/voteDelete/{gameId}
 
@@ -385,7 +417,6 @@ DELETE /games/voteDelete/1
   "data": []
 }
 ```
-
 
 ### 오늘의 승부예측 댓글 조회 GET games/daily-replies
 
@@ -420,26 +451,26 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /games/daily-replies?page=1&item=15
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": {
-    "content": [
-    {
-      "profile": {
-        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-        "nickname": "삼성짱",
-        "teamName": "삼성 라이온즈",
-      },
-      "reply": {
-        "replyId": 5,
-        "comment": "언제 이기냐ㅠ",
-        "likeCount": 30,
-        "createdAt": "2024-01-10 17:22:04"
-      }
-    },
-    ...
-    ]
-  }
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": {
+"content": [
+{
+"profile": {
+"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+"nickname": "삼성짱",
+"teamName": "삼성 라이온즈",
+},
+"reply": {
+"replyId": 5,
+"comment": "언제 이기냐ㅠ",
+"likeCount": 30,
+"createdAt": "2024-01-10 17:22:04"
+}
+},
+...
+]
+}
 }
 ```
 
@@ -521,6 +552,36 @@ HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
 
 ```json
 POST /games/daily-reply
+
+{
+  "code": 201,
+  "message": "정상적으로 처리되었습니다.",
+  "data": null
+}
+```
+
+### 오늘의 승부예측 대댓글 작성 POST games/daily-reply/{replyId}/sub
+
+**Request Parameters**
+
+오늘의 승부예측 페이지의 대댓글을 작성하는 API입니다.
+
+| Filed   | Type   | Description           |
+|---------|--------|-----------------------|
+| replyId | Long   | 댓글 ID (Path Variable) |
+| comment | String | 대댓글 내용                |
+
+**Response Parameters**
+
+HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+POST /games/daily-reply/{replyId}/sub
 
 {
   "code": 201,
@@ -765,8 +826,8 @@ GET /statistics/replies?page=1&item=15
 
 월간 승리요정 페이지의 대댓글을 조회하는 API입니다.
 
-| Filed | Type    | Description                   |
-|-------|---------|-------------------------------|
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
 | replyId | Long | 댓글 ID (Path Variable) |
 
 **Response Parameters**
@@ -795,20 +856,20 @@ GET /games/daily-replies/{replyId}/sub
   "message": "정상적으로 처리되었습니다.",
   "data": {
     "content": [
-    {
-      "profile": {
-        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-        "nickname": "삼성짱",
-        "teamName": "삼성 라이온즈",
+      {
+        "profile": {
+          "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+          "nickname": "삼성짱",
+          "teamName": "삼성 라이온즈"
+        },
+        "reply": {
+          "replyId": 5,
+          "comment": "언제 이기냐ㅠ",
+          "likeCount": 30,
+          "createdAt": "2024-01-10 17:22:04"
+        }
       },
-      "reply": {
-        "replyId": 5,
-        "comment": "언제 이기냐ㅠ",
-        "likeCount": 30,
-        "createdAt": "2024-01-10 17:22:04"
-      }
-    },
-    ...
+      ...
     ]
   }
 }
@@ -835,6 +896,38 @@ HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
 
 ```json
 POST /statistics/reply
+
+{
+  "code": 201,
+  "message": "정상적으로 처리되었습니다.",
+  "data": null
+}
+```
+
+### 월간 승리요정 대댓글 작성 POST statistics/replies/{replyId}/sub
+
+**Request Parameters**
+
+월간 승리요정 페이지의 대댓글을 작성하는 API입니다.
+
+| Filed   | Type   | Description           |
+|---------|--------|-----------------------|
+| replyId | Long   | 댓글 ID (Path Variable) |
+| comment | String | 대댓글 내용                |
+
+**Response Parameters**
+
+HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+POST /statistics/replies/{
+  replyId
+}/sub
 
 {
   "code": 201,
