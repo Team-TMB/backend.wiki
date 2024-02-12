@@ -24,10 +24,11 @@
 | **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
 | **DELETE** /voteDelete/{gameId}           | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)        | O     | O     |
 | **GET** /games/daily-replies              | [오늘의 승부예측 댓글 조회](#오늘의-승부예측-댓글-조회-get-gamesdaily-replies)              | O     | O     |
-| **GET** /games/daily-replies{replyId}/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     | O      |
+| **GET** /games/daily-replies{replyId}/sub | [오늘의 승부예측 대댓글 조회](#오늘의-승부-예측-대댓글-조회-get-gamesdaily-repliesreplyidsub) | O     | O     |
 | **POST** /games/daily-reply               | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
-| **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     | O      |
+| **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     | O     |
 | **POST** /games/daily-reply/like          | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
+| **GET** /games/past                       | [지난 승부예측 조회](#지난-승부예측-조회-get-gamespast)                               | O     | O     |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
@@ -44,11 +45,10 @@
 | **GET** /statistics/replies               | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
 | **GET** /statistics/replies/{replyId}/sub | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
 | **POST** /statistics/reply                | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
-| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     | O      |
+| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     | O     |
 | **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
 | **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
 | **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
-| **GET** /statistics/week                  | [지난 승부예측 조회](#지난-승부예측-조회-get-statisticsweek)                        | O     |       |
 
 ### 마이페이지 🧑‍💻
 
@@ -581,7 +581,9 @@ HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-POST /games/daily-reply/{replyId}/sub
+POST /games/daily-reply/{
+  replyId
+}/sub
 
 {
   "code": 201,
@@ -616,6 +618,67 @@ POST /games/daily-reply/1/like
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": null
+}
+```
+
+### 지난 승부예측 조회 GET games/past
+
+**Request Parameters**
+
+지난 승부예측 페이지 조회하는 API입니다.
+
+| Filed     | Type   | Description                         |
+|-----------|--------|-------------------------------------|
+| startDate | String | 조회 시작일 (yyyy-MM-dd) Query String    |
+| endDate   | String | 조회 마지막 날짜 (yyyy-MM-dd) Query String |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed         | Type    | Description |
+|---------------|---------|-------------|
+| `games`       | Array   | 경기 목록       |
+| gameId        | Long    | 게임 ID       |
+| homeTeam      |         | 홈 팀 정보      |
+| teamName      | String  | 팀 명         |
+| voteRatio     | String  | 투표율         |
+| id            | Integer | 홈 팀 ID      |
+| awayTeam      |         | 어웨이 팀 정보    |
+| teamName      | String  | 팀 명         |
+| teamShortName | String  | 팀 Short명    
+| voteRatio     | String  | 투표율         |
+| id            | Integer | 홈 팀 ID      |
+| gameDate      | String  | 경기일         |
+| voteTeamId    | Integer | 투표팀 ID      |
+
+**성공 예제**
+
+```json
+GET /games/past?startDate=2024-01-10&endDate=2024-01-17
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": [
+    {
+      "gameId": 1,
+      "homeTeam": {
+        "teamName": "두산 베어스",
+        "voteRatio": 60,
+        "id": 5
+      },
+      "awayTeam": {
+        "teamName": "롯데 자이언츠",
+        "teamShortName": "롯데",
+        "voteRatio": 40,
+        "id": 7
+      },
+      "gameTime": "2024.01.17",
+      "voteTeamId": 1
+    },
+    ...
+  ]
 }
 ```
 
@@ -797,26 +860,26 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /statistics/replies?page=1&item=15
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": {
-    "content": [
-    {
-      "profile": {
-        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-        "nickname": "삼성짱",
-        "teamName": "삼성 라이온즈",
-      },
-      "reply": {
-        "replyId": 5,
-        "comment": "언제 이기냐ㅠ",
-        "likeCount": 30,
-        "createdAt": "2024-01-10 17:22:04"
-      }
-    },
-    ...
-    ]
-  }
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": {
+"content": [
+{
+"profile": {
+"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+"nickname": "삼성짱",
+"teamName": "삼성 라이온즈",
+},
+"reply": {
+"replyId": 5,
+"comment": "언제 이기냐ㅠ",
+"likeCount": 30,
+"createdAt": "2024-01-10 17:22:04"
+}
+},
+...
+]
+}
 }
 ```
 
@@ -849,7 +912,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /games/daily-replies/{replyId}/sub
+GET /games/daily-replies/{
+  replyId
+}/sub
 
 {
   "code": 200,
@@ -1032,64 +1097,6 @@ GET /profiles/1
     }
   ]
 }
-```
-
-### 지난 승부예측 조회 GET statistics/week
-
-(해당 API URL 수정 예정)
-
-**Request Parameters**
-
-지난 승부예측 리스트를 조회하는 API입니다.
-
-| Filed | Type | Description |
-|-------|------|-------------|
-
-**Response Parameters**
-
-HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
-
-| Filed       | Type    | Description |
-|-------------|---------|-------------|
-| `games`     | Array   | 경기 리스트      |
-| matchDate   | String  | 경기날짜        |
-| `matches`   | Array   | 경기날짜        |
-| homeTeam    | String  | 홈 팀명        |
-| homeScore   | Integer | 홈 팀 스코어     |
-| homeVotePer | String  | 홈 팀 투표율     |
-| awayTeam    | String  | 어웨이 팀명      |
-| awayScore   | Integer | 어웨이 팀 스코어   |
-| awayVotePer | String  | 어웨이 팀 투표율   |
-
-**성공 예제**
-
-```json
-GET /statistics/week/1
-
-{
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    {
-      games: [
-        {
-          matchDate: "2023.10.1",
-          matches: [
-            {
-              "homeTeam": "기아 타이거즈",
-              "homeScore": 7,
-              "homeVotePer": "65%",
-              "awayTeam": "두산 베어스",
-              "awayScore": 5,
-              "awayVotePer": "35%"
-            },
-            ...
-          ]
-        },
-        ...
-      ]
-    }
-    }
 ```
 
 ---
