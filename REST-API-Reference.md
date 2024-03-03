@@ -721,7 +721,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 * 연결 방법: WebSocket 연결 후 STOMP를 통해 메시지 전송
 * 메세지 보내기:
      * 경로: /pub/chat/message
-     * Method: @MessageMapping("/pub/chat/message")
      * 설명 : 사용자가 채팅방에 입장하려고 할 때, 이 경로로 메시지를 전송하고, type구분에 따라 외치기 or 일반 채팅인지 확인 할 수 있다.
 
 **Request Payload**
@@ -735,7 +734,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메세지 수신:
      * 경로: /sub/chat/{gameId}
-     * Method:@SendTo("/sub/chat")
      * 설명: 사용자가 채팅방에 성공적으로 입장하면, 해당 채팅방(gameId)을 구독하고 있는 모든 클라이언트에게 사용자 입장 메시지가 보내진다.
 
 **Response Payload**
@@ -758,7 +756,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 보내기:
     * 경로: /pub/chat/createVote
-    * Method: @MessageMapping("/pub/chat/createVote")
     * 설명: 사용자가 채팅방 내에서 투표를 생성하려고 할 때, 이 경로로 메시지를 전송한다.
 
 **Request Payload**
@@ -772,7 +769,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 수신:
      * 경로: /sub/chat/{gameId}
-     * Method: @SendTo("/sub/chat")
      * 설명: 투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
 
 **Response Payload**
@@ -810,7 +806,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 보내기:
     * 경로: /pub/chat/vote
-    * Method: @MessageMapping("/pub/chat/vote")
     * 설명: 사용자가 채팅방 내에서 투표를 생성된 후, 투표를 한다.
 
 **Request Payload**
@@ -822,7 +817,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 수신:
      * 경로: /user/{nickname}/voteResult
-     * Method: @SendTo("/user/{nickname}/voteResult")
      * 설명: 투표가 성공적으로 생성되면, 투표를 진행 한 후 메세지를 보낸다.
 
 **Response Payload**
