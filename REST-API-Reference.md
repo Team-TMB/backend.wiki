@@ -35,9 +35,9 @@
 | URL                 | Descriptions                      | Token | 구현 여부 |
 |---------------------|-----------------------------------|-------|-------|
 | **WS** /chat  | [채팅방 연결](#1-채팅방-연결-chat)      | O     |       |
-| /pub/chat/message  | [채팅방 입장](#2-채팅방-입장-pub-chat-message)      | O     |       |
-| **WS** /chat  | [채팅방 연결](#1-채팅방-연결-chat)      | O     |       |
-| **WS** /chat  | [채팅방 연결](#1-채팅방-연결-chat)      | O     |       |
+| /pub/chat/message  | [채팅방 입장](#2-채팅방-입장-pubchatmessage)      | O     |       |
+|/pub/chat/createVote  | [미니투표 만들기](#3-미니투표-만들기-pubchatcreatevote)     | O     |       |
+|/pub/chat/vote  | [미니투표](#3-미니투표-pubchatvote)     | O     |       |
 | **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     |       |
 
 ### 월간 승리요정 😇
