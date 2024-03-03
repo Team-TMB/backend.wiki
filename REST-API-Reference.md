@@ -696,6 +696,9 @@ GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 **Request Payload**
 
+* gameId가 String인 이유? 
+    * 설명: SimpMessageHeaderAccessor.getFirstNativeHeader값에선 STOMP 헤더에서 주어진 이름의 첫 번째 값을 String 형태로 반환하기 때문이다.
+
 | Filed   | Type   | Description            |
 |---------|--------|------------------------|
 | gameId  | String | 게임ID                 |
