@@ -684,22 +684,55 @@ GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 ---
 
-### 채팅 WS games/{gameId}/chat
+### 채팅방 API
 
-**Request Parameters**
+### 1. 채팅방 연결
 
+* 채팅방 EndPoint : /chat
+* Method: Connection
+
+**Request Payload**
+
+| Filed   | Type   | Description            |
+|---------|--------|------------------------|
+| gameId  | String | 게임ID                 |
+| Authorization | String | jwt 토큰 값      |
+
+
+**Response Payload**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+
+
+
+
+### 2. 채팅방 입장
+* 채팅방 EndPoint : /chat
+* 연결 방법: WebSocket 연결 후 STOMP를 통해 메시지 전송
+* 메세지 보내기:
+     * 경로: /pub/chat/message
+     * Method: @MessageMapping("/pub/chat/message")
+     * 설명 : 사용자가 채팅방에 입장하려고 할 때, 이 경로로 메시지를 전송하고, type구분에 따라 외치기 or 일반 채팅인지 확인 할 수 있다.
+
+**Request Payload**
 채팅방에서 채팅을 전송하는 API입니다.
 
 | Filed   | Type   | Description            |
 |---------|--------|------------------------|
 | gameId  | Long   | 게임ID (Path Variable)   |
-| type    | String | 메시지 타입 (일반 채팅, 외치기 구분) |
+| type    | String | 메시지 타입 (일반 채팅(NOMAL), 외치기(BAWWLING), 입장 구분(ENTER)) |
 | content | String | 채팅 내용                  |
 
-**Response Parameters**
+* 메세지 수신:
+     * 경로: /sub/chat/{gameId}
+     * Method:@SendTo("/sub/chat")
+     * 설명: 사용자가 채팅방에 성공적으로 입장하면, 해당 채팅방(gameId)을 구독하고 있는 모든 클라이언트에게 사용자 입장 메시지가 보내진다.
 
-HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
-
+**Response Payload**
 | Filed           | Type   | Description           |
 |-----------------|--------|-----------------------|
 | `profile`       |        | 프로필 정보                |
@@ -710,20 +743,52 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | content         | String | 채팅 내용                 |
 
 **성공 예제**
+![image](https://github.com/Team-TMB/backend/assets/88710642/36c8e95a-5e8c-45df-81f8-c9dbf8f40734)
 
-```json
-WS games/1/chat
 
-{
-  "profile": {
-    "profileImageUrl": "/profile/asdasdadasd21.jpg",
-    "nickname": "한화최고",
-    "teamType": "home"
-  },
-  "type": "normal",
-  "content": "메롱"
-}
-```
+### 3. 미니투표 만들기
+
+**채팅방 경로**: ws /chat
+
+* 메시지 보내기:
+    * 경로: /pub/chat/createVote
+    * Method: @MessageMapping("/pub/chat/createVote")
+    * 설명: 사용자가 채팅방 내에서 투표를 생성하려고 할 때, 이 경로로 메시지를 전송한다.
+
+**Request Payload**
+채팅방에서 미니투표 생성한 후 전송하는 API입니다.
+| Filed           | Type   | Description           |
+|-----------------|--------|-----------------------|
+| gameId | Long| 현재 채팅방의 gameId                 |
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용1                |
+| option2 | String |질문 선택 내용2                 |
+
+* 메시지 수신:
+     * 경로: /sub/chat/{gameId}
+     * Method: @SendTo("/sub/chat")
+     * 설명: 투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
+
+**Response Payload**
+| Filed           | Type   | Description           |
+|-----------------|--------|-----------------------|
+| id    |  Integer      | 미니게임 ID                |
+| message | String | 투표 시작 메세지        |
+|  `profile`  | | 사용자 프로필 정보|
+| nickname| String | 사용자 nickname |
+| profileImageUrl   | String | 사용자 profileImageUrl   |
+| teamName         | String | 사용자  teamName           |
+|  `miniGames`  | | 투표 내용            |
+| question         | String | 질문 내용         |
+| option1         | String | 질문 선택 내용        |
+| option2         | String |  질문 선택 내용         |
+
+**성공 예제**
+![image](https://github.com/Team-TMB/backend/assets/88710642/40fde221-9387-4446-a198-a281a2d7d6aa)
+
+
+
+
 
 ### 토큰 선물하기 PUT gift/token
 
