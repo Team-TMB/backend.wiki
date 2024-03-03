@@ -35,10 +35,10 @@
 | URL                 | Descriptions                      | Token | 구현 여부 |
 |---------------------|-----------------------------------|-------|-------|
 | **WS** /chat  | [채팅방 연결](#1-채팅방-연결-chat)      | O     |       |
-| /pub/chat/message  | [채팅방 입장](#2-채팅방-입장-pubchatmessage)      | O     |       |
-|/pub/chat/createVote  | [미니투표 만들기](#3-미니투표-만들기-pubchatcreatevote)     | O     |       |
-|/pub/chat/vote  | [미니투표](#3-미니투표-pubchatvote)     | O     |       |
-| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     |       |
+| /pub/chat/message  | [채팅방 입장](#2-채팅방-입장)      | O     |       |
+|/pub/chat/createVote  | [미니투표 만들기](#3-미니투표-만들기)     | O     |       |
+|/pub/chat/vote  | [미니투표](#3-미니투표)     | O     |       |
+| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기) | O     |       |
 
 ### 월간 승리요정 😇
 
@@ -689,7 +689,7 @@ GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 ### 채팅방 API
 
-### 1. 채팅방 연결 /chat
+### 1. 채팅방 연결
 
 * 채팅방 EndPoint : /chat
 * Method: Connection
@@ -716,7 +716,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 
-### 2. 채팅방 입장 /pub/chat/message
+### 2. 채팅방 입장
 * 채팅방 EndPoint : /chat
 * 연결 방법: WebSocket 연결 후 STOMP를 통해 메시지 전송
 * 메세지 보내기:
@@ -752,7 +752,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 ![image](https://github.com/Team-TMB/backend/assets/88710642/36c8e95a-5e8c-45df-81f8-c9dbf8f40734)
 
 
-### 3. 미니투표 만들기 /pub/chat/createVote
+### 3. 미니투표 만들기
 
 **채팅방 경로**: ws /chat
 
@@ -804,7 +804,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 ![image](https://github.com/Team-TMB/backend/assets/88710642/3bbaf7db-f11e-4d38-a2d9-16b6314856e2)
 
 
-### 3. 미니투표 /pub/chat/vote
+### 3. 미니투표
 
 **채팅방 경로**: ws /chat
 
