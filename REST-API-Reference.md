@@ -34,7 +34,7 @@
 
 | URL                 | Descriptions                      | Token | 구현 여부 |
 |---------------------|-----------------------------------|-------|-------|
-| **WS** /games/chat  | [채팅](#채팅-ws-gamesgameIdchat)      | O     |       |
+| **WS** /chat  | [채팅방 입장](#채팅방-연결-chat)      | O     |       |
 | **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-put-gifttoken) | O     |       |
 
 ### 월간 승리요정 😇
@@ -686,7 +686,7 @@ GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 ### 채팅방 API
 
-### 1. 채팅방 연결
+### 1. 채팅방 연결 /chat
 
 * 채팅방 EndPoint : /chat
 * Method: Connection
@@ -710,7 +710,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 
-### 2. 채팅방 입장
+### 2. 채팅방 입장 /pub/chat/message
 * 채팅방 EndPoint : /chat
 * 연결 방법: WebSocket 연결 후 STOMP를 통해 메시지 전송
 * 메세지 보내기:
@@ -746,7 +746,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 ![image](https://github.com/Team-TMB/backend/assets/88710642/36c8e95a-5e8c-45df-81f8-c9dbf8f40734)
 
 
-### 3. 미니투표 만들기
+### 3. 미니투표 만들기 /pub/chat/createVote
 
 **채팅방 경로**: ws /chat
 
@@ -786,7 +786,47 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/40fde221-9387-4446-a198-a281a2d7d6aa)
 
+* 에러 메시지 수신:
+     * 경로: /sub/chat/error
+     * 설명: 투표를 생성하기전 사용자의 token값을 확인 후 부족 시 에러 메세지를 노출한다. 
 
+**Response Payload**
+| Filed           | Type   | Description           |
+|-----------------|--------|-----------------------|
+| message    |  String | 메세지               |
+
+![image](https://github.com/Team-TMB/backend/assets/88710642/3bbaf7db-f11e-4d38-a2d9-16b6314856e2)
+
+
+### 3. 미니투표 /pub/chat/vote
+
+**채팅방 경로**: ws /chat
+
+* 메시지 보내기:
+    * 경로: /pub/chat/vote
+    * Method: @MessageMapping("/pub/chat/vote")
+    * 설명: 사용자가 채팅방 내에서 투표를 생성된 후, 투표를 한다.
+
+**Request Payload**
+채팅방에서 미니투표 생성한 후 투표를 하는 API입니다.
+| Filed           | Type   | Description           |
+|-----------------|--------|-----------------------|
+| miniGameId| Integer| 미니 게임 ID        |
+| option| Integer| 미니게임 투표 한 값 (ex: option1: 1, option2: 2) |
+
+* 메시지 수신:
+     * 경로: /user/{nickname}/voteResult
+     * Method: @SendTo("/user/{nickname}/voteResult")
+     * 설명: 투표가 성공적으로 생성되면, 투표를 진행 한 후 메세지를 보낸다.
+
+**Response Payload**
+| Filed           | Type   | Description           |
+|-----------------|--------|-----------------------|
+| message    |  String | 메세지               |
+
+
+**성공 예제**
+![image](https://github.com/Team-TMB/backend/assets/88710642/4c3cb9b8-b201-4541-8823-f779ead3b225)
 
 
 
