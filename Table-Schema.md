@@ -1,5 +1,5 @@
 ## ERD
-![ERD](https://github.com/Team-TMB/backend/assets/53041717/6c2343ac-e7ef-4735-a268-c12535e88c36)
+![ERD](https://github.com/Team-TMB/backend/assets/53041717/7d8c4912-808c-43e7-899b-c537f08aca90)
 
 ---
 
@@ -11,28 +11,28 @@ create table team (
     name varchar(30) unique not null,
     short_name varchar(10) unique not null,
     color varchar(16),
-    created_at datetime not null default current_timestamp,
-    modified_at datetime
+    created_at timestamp not null default current_timestamp,
+    modified_at timestamp
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table member (
     member_id bigint auto_increment primary key,
-    username varchar(100) unique not null,
+    username varchar(50) unique not null,
     social varchar(20) not null,
     password varchar(200) not null,
-    nickname varchar(20) unique not null,
+    nickname varchar(200) unique,
     profile_image_url varchar(200),
     team_id int,
     member_comment varchar(100),
-    token int default 0 not null,
+	token int default 0 not null,
     level int default 1 not null,
-    created_at datetime not null default current_timestamp,
+	created_at datetime not null default current_timestamp,
     modified_at datetime,
     foreign key(team_id) references team(team_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table game (
-    game_id bigint auto_increment primary key,
+	game_id bigint auto_increment primary key,
     home_team_id int not null,
     away_team_id int not null,
     status varchar(20) not null,
@@ -48,7 +48,7 @@ create table game (
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table game_vote(
-    game_vote_id bigint auto_increment primary key,
+	game_vote_id bigint auto_increment primary key,
     game_id bigint not null,
     team_id int not null,
     member_id bigint not null,
@@ -60,8 +60,8 @@ create table game_vote(
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table mini_game (
-    mini_game_id bigint auto_increment primary key,
-    question varchar(100) not null,
+	mini_game_id bigint auto_increment primary key,
+	question varchar(100) not null,
     option1 varchar(100) not null,
     option2 varchar(100) not null,
     created_at datetime not null default current_timestamp,
@@ -69,7 +69,7 @@ create table mini_game (
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table mini_game_vote(
-    mini_game_vote_id bigint auto_increment primary key,
+	mini_game_vote_id bigint auto_increment primary key,
     mini_game_id bigint not null,
     member_id bigint not null,
     vote_option int not null,
@@ -80,7 +80,7 @@ create table mini_game_vote(
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table gift_token_log(
-    gift_token_log_id bigint auto_increment primary key,
+	gift_token_log_id bigint auto_increment primary key,
     take_member_id bigint not null,
     give_member_id bigint not null,
     token_amount int not null,
@@ -99,15 +99,16 @@ create table monthly_fairy(
     member_id bigint not null,
     created_at datetime not null default current_timestamp,
     modified_at datetime,
-    foreign key(member_id) references member(member_id)
+	foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table reply(
-    reply_id bigint auto_increment primary key,
+	reply_id bigint auto_increment primary key,
+	parent_reply_id bigint,
     member_id bigint not null,
     content varchar(1000) not null,
     reply_type varchar(10) not null,
-    parent_reply_id bigint,
+    reply_status varchar(10) not null,
     created_at datetime not null default current_timestamp,
     modified_at datetime,
     foreign key(member_id) references member(member_id),
@@ -115,12 +116,23 @@ create table reply(
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 create table reply_like(
-    reply_like_id bigint auto_increment primary key,
-    member_id bigint not null,
-    reply_id bigint not null,
-    created_at datetime not null default current_timestamp,
-    modified_at datetime,
-    foreign key(reply_id) references reply(reply_id),
-    foreign key(member_id) references member(member_id)
+	reply_like_id bigint auto_increment primary key,
+	member_id bigint not null,
+	reply_id bigint not null,
+	created_at datetime not null default current_timestamp,
+	modified_at datetime,
+	foreign key(reply_id) references reply(reply_id),
+	foreign key(member_id) references member(member_id)
+)ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+create table reply_report(
+	reply_report_id bigint auto_increment primary key,
+	member_id bigint not null,
+	reply_id bigint not null,
+	report_type varchar(10) not null,
+	created_at datetime not null default current_timestamp,
+	modified_at datetime,
+	foreign key(reply_id) references reply(reply_id),
+	foreign key(member_id) references member(member_id)
 )ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
