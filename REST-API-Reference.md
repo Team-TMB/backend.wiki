@@ -713,6 +713,7 @@ GET /replies/1/report
 | Filed   | Type | Description           |
 |---------|------|-----------------------|
 | replyId | Long | 댓글 ID (Path Variable) |
+| reportType | String | 신고 타입 |
 
 **Response Parameters**
 
