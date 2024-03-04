@@ -28,17 +28,20 @@
 | **POST** /games/daily-reply               | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
 | **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     | O     |
 | **POST** /games/daily-reply/like          | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
+| **DELETE** /replies/{replyId}             | [댓글 삭제](#댓글-삭제-delete-repliesreplyid)                                 | O     | O     |
+| **GET** /replies/{replyId}/report         | [댓글 신고 항목 조회](#댓글-신고-항목-조회-get-repliesreplyidreport)                  | O     | O     |
+| **POST** /replies/{replyId}/report        | [댓글 신고](#댓글-신고-post-reliesreplyidreport)                              | O     | O     |
 | **GET** /games/past                       | [지난 승부예측 조회](#지난-승부예측-조회-get-gamespast)                               | O     | O     |
 
 ### 채팅방 👨‍👩‍👧‍👦
 
-| URL                 | Descriptions                      | Token | 구현 여부 |
-|---------------------|-----------------------------------|-------|-------|
-| **WS** /chat  | [채팅방 연결](#1-채팅방-연결)      | O     |       |
-| **WS** /chat | [채팅방 입장](#2-채팅방-입장)      | O     |       |
-|**WS** /chat  | [미니투표 만들기](#3-미니투표-만들기)     | O     |       |
-|**WS** /chat  | [미니투표](#3-미니투표)     | O     |       |
-| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기) | O     |       |
+| URL                 | Descriptions            | Token | 구현 여부 |
+|---------------------|-------------------------|-------|-------|
+| **WS** /chat        | [채팅방 연결](#1-채팅방-연결)     | O     |       |
+| **WS** /chat        | [채팅방 입장](#2-채팅방-입장)     | O     |       |
+| **WS** /chat        | [미니투표 만들기](#3-미니투표-만들기) | O     |       |
+| **WS** /chat        | [미니투표](#3-미니투표)         | O     |       |
+| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기)     | O     |       |
 
 ### 월간 승리요정 😇
 
@@ -624,6 +627,112 @@ POST /games/daily-reply/1/like
 }
 ```
 
+### 댓글 삭제 DELETE replies/{replyId}
+
+**Request Parameters**
+
+오늘의 승부예측, 월간 승리요정 페이지의 댓글/대댓글 삭제하는 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+DELETE /replies/1
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": null
+}
+```
+
+### 댓글 신고 항목 조회 GET /replies/{replyId}/report
+
+**Request Parameters**
+
+오늘의 승부예측, 월간 승리요정 페이지의 댓글 신고 시, 신고 항목을 조회하는 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed   | Type   | Description |
+|---------|--------|-------------|
+| type    | String | 댓글 신고 타입    |
+| comment | String | 상세 내용       |
+
+**성공 예제**
+
+```json
+GET /replies/1/report
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": [
+    {
+      "type": "ABUSE",
+      "comment": "부적절한 언어 사용"
+    },
+    {
+      "type": "SPAM",
+      "comment": "스팸/홍보 및 도배글"
+    },
+    {
+      "type": "PRIVACY",
+      "comment": "개인정보 노출"
+    },
+    {
+      "type": "ETC",
+      "comment": "기타"
+    }
+  ]
+}
+```
+
+### 댓글 신고 POST /replies/{replyId}/report
+
+**Request Parameters**
+
+오늘의 승부예측, 월간 승리요정 페이지의 댓글 신고 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 201 CREATED일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+POST /replies/1/report
+
+{
+  "code": 201,
+  "message": "정상적으로 처리되었습니다.",
+  "data": []
+}
+```
+
 ### 지난 승부예측 조회 GET games/past
 
 **Request Parameters**
@@ -661,27 +770,27 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    {
-      "gameId": 1,
-      "homeTeam": {
-        "teamName": "두산 베어스",
-        "voteRatio": 60,
-        "id": 5
-      },
-      "awayTeam": {
-        "teamName": "롯데 자이언츠",
-        "teamShortName": "롯데",
-        "voteRatio": 40,
-        "id": 7
-      },
-      "gameTime": "2024.01.17",
-      "voteTeamId": 1
-    },
-    ...
-  ]
+"code": 200,
+"message": "정상적으로 처리되었습니다.",
+"data": [
+{
+"gameId": 1,
+"homeTeam": {
+"teamName": "두산 베어스",
+"voteRatio": 60,
+"id": 5
+},
+"awayTeam": {
+"teamName": "롯데 자이언츠",
+"teamShortName": "롯데",
+"voteRatio": 40,
+"id": 7
+},
+"gameTime": "2024.01.17",
+"voteTeamId": 1
+},
+...
+]
 }
 ```
 
@@ -696,14 +805,13 @@ GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 **Request Payload**
 
-* gameId가 String인 이유? 
+* gameId가 String인 이유?
     * 설명: SimpMessageHeaderAccessor.getFirstNativeHeader값에선 STOMP 헤더에서 주어진 이름의 첫 번째 값을 String 형태로 반환하기 때문이다.
 
-| Filed   | Type   | Description            |
-|---------|--------|------------------------|
-| gameId  | String | 게임ID                 |
-| Authorization | String | jwt 토큰 값      |
-
+| Filed         | Type   | Description |
+|---------------|--------|-------------|
+| gameId        | String | 게임ID        |
+| Authorization | String | jwt 토큰 값    |
 
 **Response Payload**
 
@@ -712,43 +820,39 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed | Type | Description |
 |-------|------|-------------|
 
-
-
-
-
 ### 2. 채팅방 입장
+
 * 채팅방 EndPoint : /chat
 * 연결 방법: WebSocket 연결 후 STOMP를 통해 메시지 전송
 * 메세지 보내기:
-     * 경로: /pub/chat/message
-     * 설명 : 사용자가 채팅방에 입장하려고 할 때, 이 경로로 메시지를 전송하고, type구분에 따라 외치기 or 일반 채팅인지 확인 할 수 있다.
+    * 경로: /pub/chat/message
+    * 설명 : 사용자가 채팅방에 입장하려고 할 때, 이 경로로 메시지를 전송하고, type구분에 따라 외치기 or 일반 채팅인지 확인 할 수 있다.
 
 **Request Payload**
 채팅방에서 채팅을 전송하는 API입니다.
 
-| Filed   | Type   | Description            |
-|---------|--------|------------------------|
-| gameId  | Long   | 게임ID (Path Variable)   |
+| Filed   | Type   | Description                                        |
+|---------|--------|----------------------------------------------------|
+| gameId  | Long   | 게임ID (Path Variable)                               |
 | type    | String | 메시지 타입 (일반 채팅(NOMAL), 외치기(BAWWLING), 입장 구분(ENTER)) |
-| content | String | 채팅 내용                  |
+| content | String | 채팅 내용                                              |
 
 * 메세지 수신:
-     * 경로: /sub/chat/{gameId}
-     * 설명: 사용자가 채팅방에 성공적으로 입장하면, 해당 채팅방(gameId)을 구독하고 있는 모든 클라이언트에게 사용자 입장 메시지가 보내진다.
+    * 경로: /sub/chat/{gameId}
+    * 설명: 사용자가 채팅방에 성공적으로 입장하면, 해당 채팅방(gameId)을 구독하고 있는 모든 클라이언트에게 사용자 입장 메시지가 보내진다.
 
 **Response Payload**
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| `profile`       |        | 프로필 정보                |
-| profileImageUrl | String | 프로필 이미지 url           |
-| nickname        | String | 닉네임                   |
-| teamType        | String | 투표한 팀 정보 (home, away) |
-| type            | String | 메시지 타입 (일반 채팅, 외치기)   |
-| content         | String | 채팅 내용                 |
+| `profile`       | | 프로필 정보 |
+| profileImageUrl | String | 프로필 이미지 url |
+| nickname | String | 닉네임 |
+| teamType | String | 투표한 팀 정보 (home, away) |
+| type | String | 메시지 타입 (일반 채팅, 외치기)   |
+| content | String | 채팅 내용 |
 
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/36c8e95a-5e8c-45df-81f8-c9dbf8f40734)
-
 
 ### 3. 미니투표 만들기
 
@@ -760,45 +864,44 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 **Request Payload**
 채팅방에서 미니투표 생성한 후 전송하는 API입니다.
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| gameId | Long| 현재 채팅방의 gameId                 |
+| gameId | Long| 현재 채팅방의 gameId |
 | question | String | 질문 내용 |
-| option1 | String | 질문 선택 내용1                |
-| option2 | String |질문 선택 내용2                 |
+| option1 | String | 질문 선택 내용1 |
+| option2 | String |질문 선택 내용2 |
 
 * 메시지 수신:
-     * 경로: /sub/chat/{gameId}
-     * 설명: 투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
+    * 경로: /sub/chat/{gameId}
+    * 설명: 투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
 
 **Response Payload**
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| id    |  Integer      | 미니게임 ID                |
-| message | String | 투표 시작 메세지        |
+| id | Integer | 미니게임 ID |
+| message | String | 투표 시작 메세지 |
 |  `profile`  | | 사용자 프로필 정보|
 | nickname| String | 사용자 nickname |
-| profileImageUrl   | String | 사용자 profileImageUrl   |
-| teamName         | String | 사용자  teamName           |
-|  `miniGames`  | | 투표 내용            |
-| question         | String | 질문 내용         |
-| option1         | String | 질문 선택 내용        |
-| option2         | String |  질문 선택 내용         |
+| profileImageUrl | String | 사용자 profileImageUrl |
+| teamName | String | 사용자 teamName |
+|  `miniGames`  | | 투표 내용 |
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용 |
+| option2 | String | 질문 선택 내용 |
 
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/40fde221-9387-4446-a198-a281a2d7d6aa)
 
 * 에러 메시지 수신:
-     * 경로: /sub/chat/error
-     * 설명: 투표를 생성하기전 사용자의 token값을 확인 후 부족 시 에러 메세지를 노출한다. 
+    * 경로: /sub/chat/error
+    * 설명: 투표를 생성하기전 사용자의 token값을 확인 후 부족 시 에러 메세지를 노출한다.
 
 **Response Payload**
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| message    |  String | 메세지               |
+| message | String | 메세지 |
 
 ![image](https://github.com/Team-TMB/backend/assets/88710642/3bbaf7db-f11e-4d38-a2d9-16b6314856e2)
-
 
 ### 3. 미니투표
 
@@ -810,25 +913,22 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 **Request Payload**
 채팅방에서 미니투표 생성한 후 투표를 하는 API입니다.
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| miniGameId| Integer| 미니 게임 ID        |
+| miniGameId| Integer| 미니 게임 ID |
 | option| Integer| 미니게임 투표 한 값 (ex: option1: 1, option2: 2) |
 
 * 메시지 수신:
-     * 경로: /user/{nickname}/voteResult
-     * 설명: 투표가 성공적으로 생성되면, 투표를 진행 한 후 메세지를 보낸다.
+    * 경로: /user/{nickname}/voteResult
+    * 설명: 투표가 성공적으로 생성되면, 투표를 진행 한 후 메세지를 보낸다.
 
 **Response Payload**
-| Filed           | Type   | Description           |
+| Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| message    |  String | 메세지               |
-
+| message | String | 메세지 |
 
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/4c3cb9b8-b201-4541-8823-f779ead3b225)
-
-
 
 ### 토큰 선물하기 PUT gift/token
 
