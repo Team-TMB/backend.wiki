@@ -441,11 +441,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type          | Description |
 |-----------------|---------------|-------------|
-| `profile`       |               | 프로필 정보      |
 | profileImageUrl | String        | 프로필 이미지 url |
 | nickname        | String        | 닉네임         |
 | teamName        | String        | 팀명          |
-| `reply`         |               | 댓글 정보       |
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
@@ -457,25 +455,21 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /games/daily-replies?page=1&item=15
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": {
-"content": [
-{
-"profile": {
-"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-"nickname": "삼성짱",
-"teamName": "삼성 라이온즈",
-},
-"reply": {
-"replyId": 5,
-"comment": "언제 이기냐ㅠ",
-"likeCount": 30,
-"createdAt": "2024-01-10 17:22:04"
-}
-},
-...
-]
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+  "content": [
+  {
+    "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+    "nickname": "삼성짱",
+    "teamName": "삼성 라이온즈",
+    "replyId": 5,
+    "comment": "언제 이기냐ㅠ",
+    "likeCount": 30,
+    "createdAt": "2024-01-10 17:22:04"
+  },
+  ...
+  ]
 }
 }
 ```
@@ -496,11 +490,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type          | Description |
 |-----------------|---------------|-------------|
-| `profile`       |               | 프로필 정보      |
 | profileImageUrl | String        | 프로필 이미지 url |
 | nickname        | String        | 닉네임         |
 | teamName        | String        | 팀명          |
-| `reply`         |               | 댓글 정보       |
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
@@ -509,9 +501,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /games/daily-replies/{
-  replyId
-}/sub
+GET /games/daily-replies/1/sub
 
 {
   "code": 200,
@@ -519,17 +509,13 @@ GET /games/daily-replies/{
   "data": {
     "content": [
       {
-        "profile": {
-          "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-          "nickname": "삼성짱",
-          "teamName": "삼성 라이온즈"
-        },
-        "reply": {
-          "replyId": 5,
-          "comment": "언제 이기냐ㅠ",
-          "likeCount": 30,
-          "createdAt": "2024-01-10 17:22:04"
-        }
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
+        "replyId": 5,
+        "comment": "언제 이기냐ㅠ",
+        "likeCount": 30,
+        "createdAt": "2024-01-10 17:22:04"
       },
       ...
     ]
@@ -1050,11 +1036,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type          | Description |
 |-----------------|---------------|-------------|
-| `profile`       |               | 프로필 정보      |
 | profileImageUrl | String        | 프로필 이미지 url |
 | nickname        | String        | 닉네임         |
 | teamName        | String        | 팀명          |
-| `reply`         |               | 댓글 정보       |
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
@@ -1066,23 +1050,19 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /statistics/replies?page=1&item=15
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": {
-"content": [
-{
-"profile": {
-"profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-"nickname": "삼성짱",
-"teamName": "삼성 라이온즈",
-},
-"reply": {
-"replyId": 5,
-"comment": "언제 이기냐ㅠ",
-"likeCount": 30,
-"createdAt": "2024-01-10 17:22:04"
-}
-},
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+  "content": [
+  {
+    "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+    "nickname": "삼성짱",
+    "teamName": "삼성 라이온즈",
+    "replyId": 5,
+    "comment": "언제 이기냐ㅠ",
+    "likeCount": 30,
+    "createdAt": "2024-01-10 17:22:04"
+  },
 ...
 ]
 }
@@ -1105,11 +1085,9 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed           | Type          | Description |
 |-----------------|---------------|-------------|
-| `profile`       |               | 프로필 정보      |
 | profileImageUrl | String        | 프로필 이미지 url |
 | nickname        | String        | 닉네임         |
 | teamName        | String        | 팀명          |
-| `reply`         |               | 댓글 정보       |
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
@@ -1118,9 +1096,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /games/daily-replies/{
-  replyId
-}/sub
+GET /games/daily-replies/1/sub
 
 {
   "code": 200,
@@ -1128,17 +1104,13 @@ GET /games/daily-replies/{
   "data": {
     "content": [
       {
-        "profile": {
-          "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
-          "nickname": "삼성짱",
-          "teamName": "삼성 라이온즈"
-        },
-        "reply": {
-          "replyId": 5,
-          "comment": "언제 이기냐ㅠ",
-          "likeCount": 30,
-          "createdAt": "2024-01-10 17:22:04"
-        }
+        "profileImageUrl": "/profiles/asdasdasdasdasd.jpg",
+        "nickname": "삼성짱",
+        "teamName": "삼성 라이온즈",
+        "replyId": 5,
+        "comment": "언제 이기냐ㅠ",
+        "likeCount": 30,
+        "createdAt": "2024-01-10 17:22:04"
       },
       ...
     ]
