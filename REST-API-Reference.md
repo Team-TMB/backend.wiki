@@ -906,7 +906,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | message | String | 메세지 |
 
 **성공 예제**
-![image](https://github.com/Team-TMB/backend/assets/88710642/4c3cb9b8-b201-4541-8823-f779ead3b225)
+![image](https://github.com/Team-TMB/backend/assets/88710642/c3b2aa26-57b4-46a8-be30-eacf0b0f9e82)
 
 
 ### 5. 미니투표 결과 
