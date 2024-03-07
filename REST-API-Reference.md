@@ -28,6 +28,7 @@
 | **POST** /games/daily-reply               | [오늘의 승부예측 댓글 작성](#오늘의-승부예측-댓글-작성-post-gamesdaily-reply)               | O     | O     |
 | **POST** /games/daily-reply/{replyId}/sub | [오늘의 승부예측 대댓글 작성](#오늘의-승부예측-대댓글-작성-post-gamesdaily-replyreplyidsub)   | O     | O     |
 | **POST** /games/daily-reply/like          | [오늘의 승부예측 댓글 좋아요](#오늘의-승부예측-댓글-좋아요-post-gamesdaily-replyreplyidlike)  | O     | O     |
+| **DELETE** /games/daily-reply/like        | [오늘의 승부예측 댓글 좋아요 취소](#오늘의-승부예측-댓글-좋아요-취소-delete-gamesdaily-replyreplyidlike) | O | O |
 | **DELETE** /replies/{replyId}             | [댓글 삭제](#댓글-삭제-delete-repliesreplyid)                                 | O     | O     |
 | **GET** /replies/{replyId}/report         | [댓글 신고 항목 조회](#댓글-신고-항목-조회-get-repliesreplyidreport)                  | O     | O     |
 | **POST** /replies/{replyId}/report        | [댓글 신고](#댓글-신고-post-reliesreplyidreport)                              | O     | O     |
@@ -56,6 +57,7 @@
 | **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     | O     |
 | **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
 | **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
+| **DELETE** /statistics/replies/like       | [월간 승리요정 댓글 좋아요 취소](#월간-승리요정-댓글-좋아요-취소-delete-statisticsrepliesreplyidlike) | O | O |
 | **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
 
 ### 마이페이지 🧑‍💻
@@ -449,6 +451,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
+| isLiked         | Boolean       | 좋아요 여부      |
 | createdAt       | LocalDateTime | 댓글 작성일      |
 
 **성공 예제**
@@ -498,6 +501,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
+| isLiked         | Boolean       | 좋아요 여부      |
 | createdAt       | LocalDateTime | 댓글 작성일      |
 
 **성공 예제**
@@ -607,6 +611,35 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ```json
 POST /games/daily-reply/1/like
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": null
+}
+```
+
+### 오늘의 승부예측 댓글 좋아요 취소 DELETE games/daily-reply/{replyId}/like
+
+**Request Parameters**
+
+오늘의 승부예측 페이지 댓글의 좋아요 취소 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+DELETE /games/daily-reply/1/like
 
 {
   "code": 200,
@@ -1087,6 +1120,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
+| isLiked         | Boolean       | 좋아요 여부      |
 | createdAt       | LocalDateTime | 댓글 작성일      |
 
 **성공 예제**
@@ -1136,6 +1170,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | replyId         | Long          | 댓글 ID       |
 | comment         | String        | 댓글 내용       |
 | likeCount       | Integer       | 좋아요 갯수      |
+| isLiked         | Boolean       | 좋아요 여부      |
 | createdAt       | LocalDateTime | 댓글 작성일      |
 
 **성공 예제**
@@ -1274,6 +1309,35 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 ```json
 POST /statistics/replies/1/like
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": null
+}
+```
+
+### 월간 승리요정 댓글 좋아요 취소 DELETE statistics/replies/{replyId}/like
+
+**Request Parameters**
+
+월간 승리요정 페이지의 댓글에 좋아요 취소 API입니다.
+
+| Filed   | Type | Description           |
+|---------|------|-----------------------|
+| replyId | Long | 댓글 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed | Type | Description |
+|-------|------|-------------|
+
+**성공 예제**
+
+```json
+DELETE /statistics/replies/1/like
 
 {
   "code": 200,
