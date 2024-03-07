@@ -37,11 +37,13 @@
 
 | URL                 | Descriptions            | Token | 구현 여부 |
 |---------------------|-------------------------|-------|-------|
-| **WS** /chat        | [채팅방 연결](#1-채팅방-연결)     | O     |       |
-| **WS** /chat        | [채팅방 입장](#2-채팅방-입장)     | O     |       |
-| **WS** /chat        | [미니투표 만들기](#3-미니투표-만들기) | O     |       |
-| **WS** /chat        | [미니투표](#3-미니투표)         | O     |       |
-| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기)     | O     |       |
+| **WS** /chat        | [채팅방 연결](#1-채팅방-연결)     | O     |  O     |
+| **WS** /chat        | [채팅방 입장](#2-채팅방-입장)     | O     |   O    |
+| **WS** /chat        | [미니투표 만들기](#3-미니투표-만들기) | O     |   O    |
+| **WS** /chat        | [미니투표](#4-미니투표)         | O     |     O  |
+| **WS** /chat        | [미니투표 결과](#5-미니투표-결과)         | O     |    O   |
+| **WS** /chat        | [오류 메세지](#6-오류-메세지)         | O     |     O  |
+| **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기)     | O     |    O   |
 
 ### 월간 승리요정 😇
 
@@ -821,7 +823,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed   | Type   | Description                                        |
 |---------|--------|----------------------------------------------------|
 | gameId  | Long   | 게임ID (Path Variable)                               |
-| type    | String | 메시지 타입 (일반 채팅(NOMAL), 외치기(BAWWLING), 입장 구분(ENTER)) |
+| type    | String | 메시지 타입 (일반 채팅(NORMAL), 외치기(BAWWLING), 입장 구분(ENTER)) |
 | content | String | 채팅 내용                                              |
 
 * 메세지 수신:
@@ -865,7 +867,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **Response Payload**
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| id | Integer | 미니게임 ID |
+| id | Long | 미니게임 ID |
 | message | String | 투표 시작 메세지 |
 |  `profile`  | | 사용자 프로필 정보|
 | nickname| String | 사용자 nickname |
@@ -879,18 +881,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/40fde221-9387-4446-a198-a281a2d7d6aa)
 
-* 에러 메시지 수신:
-    * 경로: /sub/chat/error
-    * 설명: 투표를 생성하기전 사용자의 token값을 확인 후 부족 시 에러 메세지를 노출한다.
-
-**Response Payload**
-| Filed | Type | Description |
-|-----------------|--------|-----------------------|
-| message | String | 메세지 |
-
-![image](https://github.com/Team-TMB/backend/assets/88710642/3bbaf7db-f11e-4d38-a2d9-16b6314856e2)
-
-### 3. 미니투표
+### 4. 미니투표
 
 **채팅방 경로**: ws /chat
 
@@ -902,12 +893,12 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 채팅방에서 미니투표 생성한 후 투표를 하는 API입니다.
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| miniGameId| Integer| 미니 게임 ID |
+| miniGameId| Long| 미니 게임 ID |
 | option| Integer| 미니게임 투표 한 값 (ex: option1: 1, option2: 2) |
 
 * 메시지 수신:
     * 경로: /user/{nickname}/voteResult
-    * 설명: 투표가 성공적으로 생성되면, 투표를 진행 한 후 메세지를 보낸다.
+    * 설명: 미니투표가 만들어진 후, 투표를 완료 했다고 메세지를 보내준다.
 
 **Response Payload**
 | Filed | Type | Description |
@@ -916,6 +907,60 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 **성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/4c3cb9b8-b201-4541-8823-f779ead3b225)
+
+
+### 5. 미니투표 결과 
+
+**채팅방 경로**: ws /chat
+* 메시지 보내기:
+    * 경로: /pub/chat/voteResult
+    * 설명: 사용자가 미니투표를 완료 한 후 미니게임ID를 보내준다.
+
+**Request Payload**
+채팅방에서 미니투표 생성한 후 투표를 하는 API입니다.
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| miniGameId| Integer| 미니 게임 ID |
+
+
+* 메시지 수신:
+    * 경로: /user/{nickname}/voteRatioResults/{miniGameId}
+    * 설명: 미니투표를 완료 한후, 결과값(투표율)이 보여진다.
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| `VoteCreator` |  | 미니투표 생성자 |
+| creatorNickname| String | 미니투표 생성자 nickname |
+|  `creatorOptions`  | | 미니 투표 내용|
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용1 |
+| option2 | String | 질문 선택 내용2 |
+|  `myProfile`  | | 사용자 프로필 정보 |
+| nickname| String | 사용자 nickname |
+| profileImageUrl | String | 사용자 profileImageUrl |
+| teamName | String | 사용자 teamName |
+|  `voteRatio`  | | 투표 결과 (퍼센트율) |
+| option1VoteRatio| Integer| 질문 선택내용1 퍼센트율 |
+| option2VoteRatio| Integer| 질문 선택내용2 퍼센트율 |
+
+**성공 예제**
+![image](https://github.com/Team-TMB/backend/assets/88710642/90f7bfbf-aa0b-49e4-996f-9d634282a0c1)
+
+
+### 6. 오류 메세지 
+* 에러 메시지 수신:
+    * 경로: /user/{nickname}/chat/errors
+    * 설명: 투표 만들 때 토큰 부족, 투표 참여 x등 오류 메세지를 보내준다.
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| message | String | 메세지 |
+
+![image](https://github.com/Team-TMB/backend/assets/88710642/234c717e-5709-4654-b883-0da1c8ed0219)
+
+
 
 ### 토큰 선물하기 PUT gift/token
 
