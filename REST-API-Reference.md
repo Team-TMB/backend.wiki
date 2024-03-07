@@ -900,7 +900,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **Response Payload**
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| id | Long | 미니게임 ID |
+| miniGameId| Long | 미니게임 ID |
 | message | String | 투표 시작 메세지 |
 |  `profile`  | | 사용자 프로필 정보|
 | nickname| String | 사용자 nickname |
@@ -912,7 +912,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | option2 | String | 질문 선택 내용 |
 
 **성공 예제**
-![image](https://github.com/Team-TMB/backend/assets/88710642/40fde221-9387-4446-a198-a281a2d7d6aa)
+![image](https://github.com/Team-TMB/backend/assets/88710642/fa610f49-04e3-4d06-b014-4c036baa3da2)
 
 ### 4. 미니투표
 
@@ -958,7 +958,7 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 **Request Payload**
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
-| miniGameId| Integer| 미니 게임 ID |
+| miniGameId| Long| 미니 게임 ID |
 
 
 * 메시지 수신:
