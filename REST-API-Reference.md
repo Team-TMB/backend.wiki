@@ -929,6 +929,12 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | miniGameId| Long| 미니 게임 ID |
 | option| Integer| 미니게임 투표 한 값 (ex: option1: 1, option2: 2) |
 
+* option 설명: 
+```json
+{"gameId": 2, "question": "오늘 날씨 어때?", "option1": "좋아","option2": "별로"}
+```
+option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘어간다.
+
 * 메시지 수신:
     * 경로: /user/{nickname}/voteResult
     * 설명: 미니투표가 만들어진 후, 투표를 완료 했다고 메세지를 보내준다.
@@ -950,7 +956,6 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
     * 설명: 사용자가 미니투표를 완료 한 후 미니게임ID를 보내준다.
 
 **Request Payload**
-채팅방에서 미니투표 생성한 후 투표를 하는 API입니다.
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
 | miniGameId| Integer| 미니 게임 ID |
@@ -984,7 +989,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 ### 6. 오류 메세지 
 * 에러 메시지 수신:
     * 경로: /user/{nickname}/chat/errors
-    * 설명: 투표 만들 때 토큰 부족, 투표 참여 x등 오류 메세지를 보내준다.
+    * 설명: 투표 만들 때 토큰 부족, 투표에 참여 하지 않았습니다 등 오류 메세지를 보내준다.
 
 **Response Payload**
 | Filed | Type | Description |
