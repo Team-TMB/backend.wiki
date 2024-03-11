@@ -44,6 +44,7 @@
 | **WS** /chat        | [미니투표](#4-미니투표)         | O     |     O  |
 | **WS** /chat        | [미니투표 결과](#5-미니투표-결과)         | O     |    O   |
 | **WS** /chat        | [오류 메세지](#6-오류-메세지)         | O     |     O  |
+| **WS** /chat        | [채팅방 나가기](#7-채팅방-나가기)         | O     |     O  |
 | **PUT** /gift/token | [토큰 선물하기](#토큰-선물하기-PUT-gifttoken)     | O     |    O   |
 
 
@@ -885,8 +886,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 보내기:
     * 경로: /pub/chat/createVote
-    * 설명: 사용자가 채팅방 내에서 투표를 생성하려고 할 때, 이 경로로 메시지를 전송한다.
-
+    * 설명:  사용자가 채팅방 내에서 투표를 생성하려고 할 때, 이 경로로 메시지를 전송한다.
+          
 **Request Payload**
 채팅방에서 미니투표 생성한 후 전송하는 API입니다.
 | Filed | Type | Description |
@@ -898,7 +899,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 * 메시지 수신:
     * 경로: /sub/chat/{gameId}
-    * 설명: 투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
+    * 설명:  
+        *  투표가 성공적으로 생성되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
 
 **Response Payload**
 | Filed | Type | Description |
@@ -914,8 +916,32 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | option1 | String | 질문 선택 내용 |
 | option2 | String | 질문 선택 내용 |
 
-**성공 예제**
+**성공 예제 **
 ![image](https://github.com/Team-TMB/backend/assets/88710642/fa610f49-04e3-4d06-b014-4c036baa3da2)
+
+* 메시지 수신:
+    * 경로: /user/{nickname}/chat/{gameId}
+    * 설명:  * 투표가 성공적으로 생성되고 이미 미니투표가 진행 중이면 투표 관련 메세지가 보내진다.
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| miniGameId| Long | 미니게임 ID |
+| message | String | 투표 시작 메세지 |
+|  `profile`  | | 사용자 프로필 정보|
+| nickname| String | 사용자 nickname |
+| profileImageUrl | String | 사용자 profileImageUrl |
+| teamName | String | 사용자 teamName |
+|  `miniGames`  | | 투표 내용 |
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용 |
+| option2 | String | 질문 선택 내용 |
+
+
+**성공 예제 **
+![image](https://github.com/Team-TMB/backend/assets/88710642/73eb46d3-720d-4873-938c-505386cb01d6)
+
+
 
 ### 4. 미니투표
 
@@ -990,17 +1016,42 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 
 
 ### 6. 오류 메세지 
-* 에러 메시지 수신:
-    * 경로: /user/{nickname}/chat/errors
-    * 설명: 투표 만들 때 토큰 부족, 투표에 참여 하지 않았습니다 등 오류 메세지를 보내준다.
-
+**채팅방 경로**: ws /chat
+* 메시지 보내기:
+    * 경로: /pub/chat/voteResult
+    * 설명: 사용자가 미니투표를 완료 한 후 미니게임ID를 보내준다.
 **Response Payload**
 | Filed | Type | Description |
 |-----------------|--------|-----------------------|
 | message | String | 메세지 |
 
+**성공 예제**
 ![image](https://github.com/Team-TMB/backend/assets/88710642/234c717e-5709-4654-b883-0da1c8ed0219)
 
+
+### 7. 채팅방 나가기 
+**채팅방 경로**: ws /chat
+* 메시지 보내기:
+    * 경로: /pub/chat/leave
+    * 설명: 사용자가 채팅방을 나갈 때 gameId를 보내준다.
+
+**Request Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| gameId| Long | 오늘의 승부예측 gameId |
+
+* 메시지 수신:
+    * 경로: /sub/chat/{gameId}
+    * 설명: 사용자가 채팅방을 나갈 시, 누가 나갔는지 메세지를 보내준다.
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| nickname| String | 사용자 nickname|
+| message| String | 메세지 |
+
+**성공 예제**
+![image](https://github.com/Team-TMB/backend/assets/88710642/8824b702-f834-40a2-9e77-dd57fc1d535c)
 
 
 ### 토큰 선물하기 PUT gift/token
