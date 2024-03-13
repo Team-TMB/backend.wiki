@@ -1064,7 +1064,8 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 |----------|---------|-------------|
 | senderNickName| String  | 선물 하는 사용자 닉네임  |
 | recipientNickName| String  | 선물 받는 사용자 닉네임  |
-| token    | Integer | 선물할 토큰 갯수   |
+| token    | Integer | 선물할 토큰 갯수 (default 5개)  |
+ * 토큰 5개 -> 미니투표권 1개와 동일
 
 **Response Parameters**
 
