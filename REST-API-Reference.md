@@ -915,8 +915,12 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | option1 | String | 질문 선택 내용 |
 | option2 | String | 질문 선택 내용 |
 
-**성공 예제 **
-![image](https://github.com/Team-TMB/backend/assets/88710642/fa610f49-04e3-4d06-b014-4c036baa3da2)
+**투표 진행중 성공 예제 **
+![image](https://github.com/Team-TMB/backend/assets/88710642/367a857a-2ad6-43e1-bc38-4e780b407e46)
+
+**투표 종료 성공 예제 **
+![image](https://github.com/Team-TMB/backend/assets/88710642/8d78cde6-f128-496e-abfa-507eb6072be9)
+
 
 * 메시지 수신:
     * 경로: /user/{nickname}/chat/{gameId}
