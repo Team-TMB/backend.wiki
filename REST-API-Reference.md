@@ -1016,9 +1016,9 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 
 ### 6. 오류 메세지 
 **채팅방 경로**: ws /chat
-* 메시지 보내기:
-    * 경로: /pub/chat/voteResult
-    * 설명: 사용자가 미니투표를 완료 한 후 미니게임ID를 보내준다.
+* 메시지 수신 :
+    * 경로: /user/{nickname}/chat/errors
+    * 설명: 오류 메세지를 보내준다. 
 
 **Response Payload**
 | Filed | Type | Description |
