@@ -1,5 +1,7 @@
 ## ERD
 ![ERD](https://github.com/Team-TMB/backend/assets/53041717/7d8c4912-808c-43e7-899b-c537f08aca90)
+![image](https://github.com/Team-TMB/backend/assets/88710642/4788bc93-ee4d-4f4e-9046-9480b6792ca9)
+
 
 ---
 
