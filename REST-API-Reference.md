@@ -914,9 +914,20 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | question | String | 질문 내용 |
 | option1 | String | 질문 선택 내용 |
 | option2 | String | 질문 선택 내용 |
+| startedAt| LocalDateTime | 투표 시작일|
 
 **투표 진행중 성공 예제 **
 ![image](https://github.com/Team-TMB/backend/assets/88710642/fd8ca51e-7824-4ad3-bfd9-e1f335a41a96)
+
+* 메시지 수신:
+    * 경로: /sub/chat/{gameId}
+    * 설명: 투표가 종료되면, 이 경로를 구독하고 있는 모든 클라이언트에게 투표 관련 메시지가 보내진다.
+
+**Response Payload**
+
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| message | String | 투표 종료 메세지 |
 
 **투표 종료 성공 예제 **
 ![image](https://github.com/Team-TMB/backend/assets/88710642/406178d4-336c-460d-acb6-73b278bcbaf8)
@@ -939,6 +950,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | question | String | 질문 내용 |
 | option1 | String | 질문 선택 내용 |
 | option2 | String | 질문 선택 내용 |
+| startedAt| LocalDateTime | 투표 시작일|
 
 
 **성공 예제 **
