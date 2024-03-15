@@ -916,10 +916,10 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | option2 | String | 질문 선택 내용 |
 
 **투표 진행중 성공 예제 **
-![image](https://github.com/Team-TMB/backend/assets/88710642/367a857a-2ad6-43e1-bc38-4e780b407e46)
+![image](https://github.com/Team-TMB/backend/assets/88710642/fd8ca51e-7824-4ad3-bfd9-e1f335a41a96)
 
 **투표 종료 성공 예제 **
-![image](https://github.com/Team-TMB/backend/assets/88710642/8d78cde6-f128-496e-abfa-507eb6072be9)
+![image](https://github.com/Team-TMB/backend/assets/88710642/406178d4-336c-460d-acb6-73b278bcbaf8)
 
 
 * 메시지 수신:
@@ -942,7 +942,8 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 
 **성공 예제 **
-![image](https://github.com/Team-TMB/backend/assets/88710642/73eb46d3-720d-4873-938c-505386cb01d6)
+![image](https://github.com/Team-TMB/backend/assets/88710642/215a5524-226a-43c7-b6aa-45cb10bc3f73)
+
 
 
 
