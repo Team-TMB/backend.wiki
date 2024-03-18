@@ -1609,7 +1609,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | Filed           | Type    | Description |
 |-----------------|---------|-------------|
 | nickname        | String  | 닉네임         |
-| profileImageUrl | String  | 프로필 이미지 url |
+| teamName | String | 응원하는 팀 이름 |
 | token           | Integer | 선물한 토큰 갯수   |
 | takeDate        | Date    | 선물한 날짜      |
 
@@ -1622,13 +1622,13 @@ GET /profile/history/gifts?page=1&item=10
 "code": 200,
 "message": "정상적으로 처리되었습니다.",
 "data": [
-{
-"nickname": "닉네임",
-"profileImageUrl": "/profile/asdasd123123.jpg",
-"token": 3,
-"takeDate": "2023.12.01"
-},
-...
+  {
+    "nickname": "닉네임",
+    "teamName" : "한화 이글스",
+    "token": 3,
+    "takeDate": "2023.12.01"
+  },
+  ...
 ]
 }
 ```
