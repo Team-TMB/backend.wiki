@@ -1626,7 +1626,7 @@ GET /profile/history/gifts?page=1&item=10
     "nickname": "닉네임",
     "teamName" : "한화 이글스",
     "token": 3,
-    "takeDate": "2023.12.01"
+    "takeDate": "2023-12-01"
   },
   ...
 ]
