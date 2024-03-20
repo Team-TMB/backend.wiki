@@ -1744,7 +1744,7 @@ GET /profile/history/gifts?page=1&item=10
         "empty": false
     },
     "size": 15,
-    "numberOfElements": 15,
+    "numberOfElements": 6,
     "first": false,
     "empty": false
 }
