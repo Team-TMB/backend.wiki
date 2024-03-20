@@ -72,6 +72,13 @@
 | **GET** /profile/history/votes            | [마이페이지 요정 기록 조회](#마이페이지-요정-기록-조회-get-profilehistoryvotes)            | O     | O     |
 | **GET** /profile/history/gifts            | [마이페이지 선물내역 조회](#마이페이지-선물내역-조회-get-profilehistorygifts)              | O     | O     |
 
+
+### 댓글 pageable정리 
+|  페이지 네이션 정보 설명   |
+|---------|
+| [페이지네이션 정보 설명](#페이지네이션-정보-설명)     |
+
+
 ***
 
 ### 로그인 POST login
@@ -1707,3 +1714,64 @@ GET /profile/history/gifts?page=1&item=10
 ]
 }
 ```
+
+## 페이지네이션 정보 설명
+
+ **페이지네이션에 대한 정보를 설명합니다.**
+
+**성공 예제**
+```json
+{
+    "pageable": {
+        "sort": {
+            "sorted": false,
+            "unsorted": true,
+            "empty": false
+        },
+        "offset": 0,
+        "pageSize": 15,
+        "pageNumber": 1,
+        "paged": true,
+        "unpaged": false
+    },
+    "totalPages": 3,
+    "totalElements": 36,
+    "last": true,
+    "number": 3,
+    "sort": {
+        "sorted": false,
+        "unsorted": true,
+        "empty": false
+    },
+    "size": 15,
+    "numberOfElements": 15,
+    "first": false,
+    "empty": false
+}
+```
+## 페이지네이션 속성
+
+| 속성     | 설명                           |
+|----------|--------------------------------|
+| sorted   | 정렬 사용 여부                  |
+| unsorted | 정렬 미사용 여부               |
+| empty    | 리스트가 비어 있는지 여부       |
+| offset   | 데이터 시작 위치: ex) 첫번째 페이지 offset: 0, 두번째 페이지 offset: 15)                |
+
+
+## 페이지 정보
+
+| 속성              | 설명                              |
+|-------------------|-----------------------------------|
+| pageSize, size    | 한 페이지 당 보여줄 데이터 개수    |
+| pageNumber, number | 현재 페이지 번호                  |
+| paged             | 페이지네이션 사용 여부             |
+| unpaged           | 페이지네이션 사용하지 않는지 여부  |
+| totalPages        | 총 페이지 수                      |
+| totalElements     | 전체 데이터 수                    |
+| last              | 현재 페이지가 마지막 페이지인지 여부 |
+| numberOfElements  | 현재 페이지의 데이터: 수 ex) totalElements:36일 때, 3번 째 페이지 numberOfElements: 6         |
+| first             | 현재 페이지가 첫번째 페이지인지 여부 |
+
+
+
