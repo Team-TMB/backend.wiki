@@ -1728,9 +1728,9 @@ GET /profile/history/gifts?page=1&item=10
             "unsorted": true,
             "empty": false
         },
-        "offset": 0,
+        "offset": 30,
         "pageSize": 15,
-        "pageNumber": 1,
+        "pageNumber": 3,
         "paged": true,
         "unpaged": false
     },
