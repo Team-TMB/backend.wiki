@@ -19,7 +19,7 @@
 
 | URL                                       | Descriptions                                                          | Token | 구현 여부 |
 |-------------------------------------------|-----------------------------------------------------------------------|-------|-------|
-| **GET** /games                            | [오늘의 승부예측 조회(Guest)](#오늘의-승부예측-조회Guest-get-games)        | O     | O     |
+| **GET** /games                            | [오늘의 승부예측 조회(Guest)](#오늘의-승부예측-조회Guest-get-games)        | x    | O     |
 | **GET** /games/loginUser                 | [오늘의 승부예측 조회(loginUser)](#오늘의-승부예측-조회loginuser-get-gamesloginuser) | O     | O     |
 | **POST** /games/vote                      | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     | O     |
 | **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
