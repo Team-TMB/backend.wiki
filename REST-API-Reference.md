@@ -1,6 +1,6 @@
 # REST API Reference
 
-- Version : 1.0.1
+- Version : 1.0.0
 
 ## 메인
 
@@ -73,7 +73,7 @@
 | **GET** /profile/history/gifts            | [마이페이지 선물내역 조회](#마이페이지-선물내역-조회-get-profilehistorygifts)              | O     | O     |
 
 
-### 댓글 pageable정리 
+### 댓글 pageable정리
 |  페이지 네이션 정보 설명   |
 |---------|
 | [페이지네이션 정보 설명](#페이지네이션-정보-설명)     |
@@ -969,7 +969,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 * 메시지 보내기:
     * 경로: /pub/chat/createVote
     * 설명: 사용자가 채팅방 내에서 투표를 생성하려고 할 때, 이 경로로 메시지를 전송한다.
-          
+
 **Request Payload**
 채팅방에서 미니투표 생성한 후 전송하는 API입니다.
 | Filed | Type | Description |
@@ -1056,7 +1056,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | miniGameId| Long| 미니 게임 ID |
 | option| Integer| 미니게임 투표 한 값 (ex: option1: 1, option2: 2) |
 
-* option 설명: 
+* option 설명:
 ```json
 {"gameId": 2, "question": "오늘 날씨 어때?", "option1": "좋아","option2": "별로"}
 ```
@@ -1075,7 +1075,7 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 ![image](https://github.com/Team-TMB/backend/assets/88710642/c3b2aa26-57b4-46a8-be30-eacf0b0f9e82)
 
 
-### 5. 미니투표 결과 
+### 5. 미니투표 결과
 
 **채팅방 경로**: ws /chat
 * 메시지 보내기:
@@ -1113,11 +1113,11 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 ![image](https://github.com/Team-TMB/backend/assets/88710642/90f7bfbf-aa0b-49e4-996f-9d634282a0c1)
 
 
-### 6. 오류 메세지 
+### 6. 오류 메세지
 **채팅방 경로**: ws /chat
 * 메시지 수신 :
     * 경로: /user/{nickname}/chat/errors
-    * 설명: 오류 메세지를 보내준다. 
+    * 설명: 오류 메세지를 보내준다.
 
 **Response Payload**
 | Filed | Type | Description |
@@ -1128,7 +1128,7 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 ![image](https://github.com/Team-TMB/backend/assets/88710642/234c717e-5709-4654-b883-0da1c8ed0219)
 
 
-### 7. 채팅방 나가기 
+### 7. 채팅방 나가기
 **채팅방 경로**: ws /chat
 * 메시지 보내기:
     * 경로: /pub/chat/leave
@@ -1157,13 +1157,14 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 
 **Request Parameters**
 
- 토큰 선물하기 API입니다.
+토큰 선물하기 API입니다.
 
 | Filed    | Type    | Description |
 |----------|---------|-------------|
 | recipientNickName| String  | 선물 받는 사용자 닉네임  |
 | token    | Integer | 선물할 토큰 갯수|
- * 토큰 5개 -> 미니투표권 1개와 동일
+| comment | String | 한마디 |
+* 토큰 5개 -> 미니투표권 1개와 동일
 
 **Response Parameters**
 
@@ -1692,6 +1693,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | nickname        | String  | 닉네임         |
 | teamName | String | 응원하는 팀 이름 |
 | token           | Integer | 선물한 토큰 갯수   |
+| comment | String | 한마디 |
 | takeDate        | Date    | 선물한 날짜      |
 
 **성공 예제**
@@ -1707,6 +1709,7 @@ GET /profile/history/gifts?page=1&item=10
     "nickname": "닉네임",
     "teamName" : "한화 이글스",
     "token": 3,
+    "comment": "한마디",
     "takeDate": "2023-12-01"
   },
   ...
@@ -1716,7 +1719,7 @@ GET /profile/history/gifts?page=1&item=10
 
 ## 페이지네이션 정보 설명
 
- **페이지네이션에 대한 정보를 설명합니다.**
+**페이지네이션에 대한 정보를 설명합니다.**
 
 **성공 예제**
 ```json
