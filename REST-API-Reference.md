@@ -51,17 +51,17 @@
 
 ### 월간 승리요정 😇
 
-| URL                                       | Descriptions                                                        | Token | 구현 여부 |
-|-------------------------------------------|---------------------------------------------------------------------|-------|-------|
-| **GET** /statistics                       | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                    | O     | O     |
-| **GET** /statistics/replies               | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)               | O     | O     |
-| **GET** /statistics/replies/{replyId}/sub | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)   | O     | O     |
-| **POST** /statistics/reply                | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                | O     | O     |
-| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)  | O     | O     |
-| **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)     | O     | O     |
-| **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike) | O     | O     |
+| URL                                       | Descriptions                                                                | Token | 구현 여부 |
+|-------------------------------------------|-----------------------------------------------------------------------------|-------|-------|
+| **GET** /statistics                       | [월간 승리요정 리스트 조회](#월간-승리요정-리스트-조회-get-statistics)                            | O     | O     |
+| **GET** /statistics/replies               | [월간 승리요정 댓글 조회](#월간-승리요정-댓글-조회-get-statisticsreplies)                       | O     | O     |
+| **GET** /statistics/replies/{replyId}/sub | [월간 승리요정 대댓글 조회](#월간-승리요정-대댓글-조회-get-statisticsrepliesreplyidsub)           | O     | O     |
+| **POST** /statistics/reply                | [월간 승리요정 댓글 작성](#월간-승리요정-댓글-작성-post-statisticsreply)                        | O     | O     |
+| **POST** /statistics/repies/{replyId}/sub | [월간 승리요정 대댓글 작성](#월간-승리요정-대댓글-작성-post-statisticsrepliesreplyIdsub)          | O     | O     |
+| **DELETE** /statistics/replies            | [월간 승리요정 댓글 삭제](#월간-승리요정-댓글-삭제-delete-statisticsrepliesreplyid)             | O     | O     |
+| **POST** /statistics/replies/like         | [월간 승리요정 댓글 좋아요](#월간-승리요정-댓글-좋아요-post-statisticsrepliesreplyidlike)         | O     | O     |
 | **DELETE** /statistics/replies/like       | [월간 승리요정 댓글 좋아요 취소](#월간-승리요정-댓글-좋아요-취소-delete-statisticsrepliesreplyidlike) | O | O |
-| **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profilesmemberid)              | O     | O     |
+| **GET** /profiles                         | [월간 승리요정 프로필 조회](#월간-승리요정-프로필-조회-get-profiles)                              | O     | O     |
 
 ### 마이페이지 🧑‍💻
 
@@ -1508,15 +1508,15 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 }
 ```
 
-### 월간 승리요정 프로필 조회 GET profiles/{memberId}
+### 월간 승리요정 프로필 조회 GET profiles
 
 **Request Parameters**
 
 월간 승리요정 페이지의 프로필 조회 API입니다.
 
-| Filed    | Type | Description           |
-|----------|------|-----------------------|
-| memberId | Long | 회원 ID (Path Variable) |
+| Filed    | Type   | Description           |
+|----------|--------|-----------------------|
+| nickname | String | 닉네임 (Query Parameter) |
 
 **Response Parameters**
 
@@ -1532,14 +1532,14 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /profiles/1
+GET /profiles?nickname=테스트유저2
 
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": [
     {
-      "nickname": "내이름은 남도일",
+      "nickname": "테스트유저2",
       "profileImageUrl": "/profile/asd123sdasd.jpg",
       "winFairyCount": 8,
       "loseFairyCount": 1
