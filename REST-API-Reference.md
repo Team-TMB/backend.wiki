@@ -955,12 +955,25 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 | `profile`       | | 프로필 정보 |
 | profileImageUrl | String | 프로필 이미지 url |
 | nickname | String | 닉네임 |
+| teamName | String | 사용자 teamName |
 | teamType | String | 투표한 팀 정보 (home, away) |
 | type | String | 메시지 타입 (일반 채팅, 외치기)   |
 | content | String | 채팅 내용 |
 
 **성공 예제**
-![image](https://github.com/Team-TMB/backend/assets/88710642/36c8e95a-5e8c-45df-81f8-c9dbf8f40734)
+```json
+{
+  "type": "BAWWLING",
+  "gameId": 256,
+  "message": "테스트",
+  "profile": {
+    "nickname": "테스트유저2",
+    "profileImageUrl": null,
+    "teamName": "SSG 랜더스"
+  },
+  "teamType": "home"
+}
+```
 
 ### 3. 미니투표 만들기
 
