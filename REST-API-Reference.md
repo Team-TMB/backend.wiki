@@ -19,8 +19,7 @@
 
 | URL                                       | Descriptions                                                          | Token | 구현 여부 |
 |-------------------------------------------|-----------------------------------------------------------------------|-------|-------|
-| **GET** /games                            | [오늘의 승부예측 조회(Guest)](#오늘의-승부예측-조회Guest-get-games)        | x    | O     |
-| **GET** /games/loginUser                 | [오늘의 승부예측 조회(loginUser)](#오늘의-승부예측-조회loginuser-get-gamesloginuser) | O     | O     |
+| **GET** /games                            | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)        | O    | O     |
 | **POST** /games/vote                      | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     | O     |
 | **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
 | **DELETE** /voteDelete/{gameId}           | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)        | O     | O     |
@@ -284,7 +283,7 @@ PUT /profile/details
 
 ---
 
-### 오늘의 승부예측 조회(Guest) GET games
+### 오늘의 승부예측 조회 GET games
 
 **Request Parameters**
 
@@ -352,76 +351,6 @@ GET /games
   ]
 }
 ```
-
-### 오늘의 승부예측 조회(loginUser) GET games/loginUser
-
-**Request Parameters**
-
-로그인 한 사람만 오늘의 승부예측 페이지 리스트를 조회하는 API입니다.
-
-| Filed | Type | Description |
-|-------|------|-------------|
-
-**Response Parameters**
-
-HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
-
-| Filed         | Type    | Description |
-|---------------|---------|-------------|
-| `games`       | Array   | 경기 목록       |
-| gameId        | Long    | 게임 ID       |
-|` homeTeam  `    |         | 홈 팀 정보      |
-| teamName      | String  | 팀 명         |
-| teamShortName | String  | 팀 Short명    |
-| score         | Integer | 홈 팀 스코어     |
-| id            | Integer | 홈 팀 ID      |
-| voteRatio     | String  | 투표율         |
-| hasVote| Boolean | 투표 여부         |
-|` awayTeam  `    |         | 어웨이 팀 정보    |
-| teamName      | String  | 팀 명         |
-| teamShortName | String  | 팀 Short명    
-| score         | Integer | 어웨이  팀 스코어  |
-| voteRatio     | String  | 투표율         |
-| id            | Integer | 홈 팀 ID      |
-| hasVote| Boolean | 투표 여부         |
-| gameTime      | String  | 경기 시작 시간    |
-| status        | String  | 경기 상태       |
-
-**성공 예제**
-
-```json
-GET /games
-
-{
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": [
-    {
-      "gameId": 1,
-      "homeTeam": {
-        "teamName": "두산 베어스",
-        "teamShortName": "두산",
-        "score": 1,
-        "voteRatio": 60,
-        "id": 5,
-        "hasVote": true
-      },
-      "awayTeam": {
-        "teamName": "롯데 자이언츠",
-        "teamShortName": "롯데",
-        "score": 6,
-        "voteRatio": 40,
-        "id": 7,
-        "hasVote": false
-      },
-      "gameTime": "2024-01-17 14:00:00",
-      "status": "PROGRESS"
-    },
-    ...
-  ]
-}
-```
-
 
 ### 오늘의 승부예측 투표 POST games/{gameId}/vote
 
