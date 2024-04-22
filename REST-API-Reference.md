@@ -1550,7 +1550,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed | Type    | Description      |
 |-------|---------|------------------|
-| rank  | Integer | 등 수              |
+| totalRank  | Integer | 등 수              |
 | title | String  | 승리요정/패배요정 등 수 정보 |
 | count | Integer | 횟수               |
 
@@ -1564,7 +1564,7 @@ GET /profile/history/fairy-statistics
   "message": "정상적으로 처리되었습니다.",
   "data": [
     {
-      "rank": 1,
+      "totalRank": 1,
       "title": "승리요정 1등",
       "count": 9
     },
