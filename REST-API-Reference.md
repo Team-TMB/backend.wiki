@@ -552,7 +552,7 @@ GET /games/daily-replies/1/sub
 
 | Filed   | Type   | Description |
 |---------|--------|-------------|
-| comment | String | 댓글 내용       |
+| content| String | 댓글 내용       |
 
 **Response Parameters**
 
