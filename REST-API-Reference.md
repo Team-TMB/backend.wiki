@@ -9,7 +9,7 @@
 | URL                                    | Descriptions                                                  | Token | 구현 여부 |
 |----------------------------------------|---------------------------------------------------------------|-------|-------|
 | **POST** /login                        | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
-| /oauth2/authorization/{registrationId} | [소셜 로그인](#소셜-로그인-oauth2authorizationregistrationId)           | X     | O     |
+| **GET** /login/oauth2/code/{registrationId}    | [소셜 로그인](#소셜-로그인-oauth2authorizationregistrationId)           | X     | O     |
 | **GET** /teams                         | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
 | **PUT** /profile/team                  | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
 | **PUT** /profile/details               | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
@@ -112,7 +112,7 @@ Authorization Bearer asdasdasdasdasd
 }
 ```
 
-### 소셜 로그인 oauth2/authorization/{registrationId}
+### 소셜 로그인 login/oauth2/code/{registrationId}
 
 **Request Parameters**
 
@@ -121,30 +121,32 @@ Authorization Bearer asdasdasdasdasd
 | Filed          | Type   | Description                  |
 |----------------|--------|------------------------------|
 | registrationId | String | 소셜 타입 [google, naver, kakao] |
+| code           | String | 응답코드                       |
 
 **Response Parameters**
 
 HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
-Redirect URI : /login/oauth2/code/{registrationId}
 
 | Filed         | Type    | Description                             |
 |---------------|---------|-----------------------------------------|
-| Authorization | String  | 응답 헤더에 담깁니다!!                           |
+| profileImageUrl | String  | 프로필 이미지 url                           |
+| nickname      | String  | 닉네임                                    |
+| teamName      | String  | 응원하는 팀 이름                            |
 | newMember     | boolean | 신규 회원 여부 (true : 신규 회원 / false : 기존 회원) |
 
 **성공 예제**
 
 ```json
-/login/oauth2/code/{
-  registrationId
-}
-Authorization Bearer asdasdasdasdasd
+/login/oauth2/code/{registrationId}?code={code}
 
 {
   "code": 200,
   "message": "정상적으로 처리되었습니다.",
   "data": {
-    "newMember": true
+    "profileImageUrl": null,
+    "nickname": "NAVER_aa",
+    "teamName": null,
+    "newMember": false
   }
 }
 ```
