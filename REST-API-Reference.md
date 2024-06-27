@@ -20,6 +20,7 @@
 | URL                                       | Descriptions                                                          | Token | 구현 여부 |
 |-------------------------------------------|-----------------------------------------------------------------------|-------|-------|
 | **GET** /games                            | [오늘의 승부예측 조회](#오늘의-승부예측-조회-get-games)        | O    | O     |
+| **GET** /games/{gameId}                   | [gameId 단건 조회](#gameId-단건-조회-get-gamesgameid)        | O    | O     |
 | **POST** /games/vote                      | [오늘의 승부예측 투표](#오늘의-승부예측-투표-post-gamesgameidvote)                      | O     | O     |
 | **PUT** /voteUpdate/{gameId}              | [오늘의 승부예측 투표 변경](#오늘의-승부예측-투표-변경-put-gamesvoteUpdategameid)           | O     | O     |
 | **DELETE** /voteDelete/{gameId}           | [오늘의 승부예측 투표 취소](#오늘의-승부예측-투표-취소-delete-gamesvoteDeletegameid)        | O     | O     |
@@ -351,6 +352,73 @@ GET /games
     },
     ...
   ]
+}
+```
+
+### gameId 단건 조회 GET games/{gameId}
+
+**Request Parameters**
+
+gameId 단건 조회하는 API입니다.
+
+| Filed  | Type | Description           |
+|--------|------|-----------------------|
+| gameId | Long | 게임 ID (Path Variable) |
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed         | Type    | Description |
+|---------------|---------|-------------|
+| `games`       | Array   | 경기 목록       |
+| gameId        | Long    | 게임 ID       |
+|` homeTeam  `    |         | 홈 팀 정보      |
+| teamName      | String  | 팀 명         |
+| teamShortName | String  | 팀 Short명    |
+| score         | Integer | 홈 팀 스코어     |
+| id            | Integer | 홈 팀 ID      |
+| voteRatio     | String  | 투표율         |
+| hasVote| Boolean | 투표 여부         |
+|` awayTeam  `    |         | 어웨이 팀 정보    |
+| teamName      | String  | 팀 명         |
+| teamShortName | String  | 팀 Short명    
+| score         | Integer | 어웨이  팀 스코어  |
+| voteRatio     | String  | 투표율         |
+| id            | Integer | 홈 팀 ID      |
+| hasVote| Boolean | 투표 여부         |
+| gameTime      | String  | 경기 시작 시간    |
+| status        | String  | 경기 상태       |
+
+**성공 예제**
+
+```json
+GET /games/{gameId}
+
+{
+    "code": 200,
+    "message": "정상적으로 처리되었습니다.",
+    "data": {
+        "gameId": 431,
+        "homeTeam": {
+            "teamName": "삼성 라이온즈",
+            "teamShortName": "삼성",
+            "score": 0,
+            "voteRatio": 0,
+            "id": 8,
+            "hasVote": false
+        },
+        "awayTeam": {
+            "teamName": "KT 위즈",
+            "teamShortName": "KT",
+            "score": 0,
+            "voteRatio": 0,
+            "id": 2,
+            "hasVote": false
+        },
+        "gameTime": "2024-05-21 18:30:00",
+        "status": "READY"
+    }
 }
 ```
 
