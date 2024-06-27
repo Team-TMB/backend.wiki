@@ -393,7 +393,7 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-GET /games/{gameId}
+GET /games/431
 
 {
     "code": 200,
