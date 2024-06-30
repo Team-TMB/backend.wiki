@@ -10,6 +10,8 @@
 |----------------------------------------|---------------------------------------------------------------|-------|-------|
 | **POST** /login                        | [로그인](#로그인-post-login) -> 해당 API는 개발 시, 소셜 사용하기 전에 사용하는 겁니다~! | X     | O     |
 | **GET** /login/oauth2/code/{registrationId}    | [소셜 로그인](#소셜-로그인-get-loginoauth2coderegistrationId)           | X     | O     |
+| **POST** /token                        | [토큰 재발급](#토큰-재발급-post-token)                                 | O | O |
+| **POST** /logout                       | [로그아웃](#로그아웃-post-logout)                                     | O | O |
 | **GET** /teams                         | [구단 조회](#구단-조회-get-teams)                                     | O     | O     |
 | **PUT** /profile/team                  | [구단 선택하기](#구단-선택하기-put-profileteam)                           | O     | O     |
 | **PUT** /profile/details               | [프로필 설정하기](#프로필-설정하기-put-profiledetails)                      | O     | O     |
@@ -98,18 +100,24 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 
 | Filed         | Type   | Description   |
 |---------------|--------|---------------|
-| Authorization | String | 응답 헤더에 담깁니다!! |
+| refreshToken | String | 쿠키에 담깁니다! |
+| accessToken | String | Access Token    |
 
 **성공 예제**
 
 ```json
 POST /login
-Authorization Bearer asdasdasdasdasd
+Cookie -> "refreshToken=asdasdasdasd"
 
 {
-  "code": 200,
-  "message": "정상적으로 처리되었습니다.",
-  "data": null
+    "code": 200,
+    "message": "정상적으로 처리되었습니다.",
+    "data": {
+        "profileImageUrl": null,
+        "nickname": "테스트유저1",
+        "teamName": "LG 트윈스",
+        "accessToken": "Bearer eyJhbGciOiJIUzI1NiJ9.eyJpZCI6MSwidXNlcm5hbWUiOiJwbGF5ZG90MSIsImlhdCI6MTcxOTc1NjIzOSwiZXhwIjoxNzE5ODQyNjM5fQ.wnQ8FkMM5jEUlrPtURB_x7jwqUcFW95XOnPiw6T7ydQ"
+    }
 }
 ```
 
@@ -149,6 +157,65 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
     "teamName": null,
     "newMember": false
   }
+}
+```
+
+### 토큰 재발급 POST /token
+
+**Request Parameters**
+
+토큰 재발급하는 API입니다.
+
+| Filed          | Type   | Description                  |
+|----------------|--------|------------------------------|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed         | Type    | Description   |
+|---------------|---------|---------------|
+| accessToken   | String  | Access Token  |   
+
+**성공 예제**
+
+```json
+/token
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": {
+    "accessToken" : "Bearer asdasdsadasdasd"
+  }
+}
+```
+
+### 로그아웃 POST /logout
+
+**Request Parameters**
+
+로그아웃 API입니다.
+
+| Filed          | Type   | Description                  |
+|----------------|--------|------------------------------|
+
+**Response Parameters**
+
+HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
+
+| Filed         | Type    | Description   |
+|---------------|---------|---------------| 
+
+**성공 예제**
+
+```json
+/logout
+
+{
+  "code": 200,
+  "message": "정상적으로 처리되었습니다.",
+  "data": 
 }
 ```
 
