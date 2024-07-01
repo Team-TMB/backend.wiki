@@ -944,27 +944,31 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 GET /games/past?startDate=2024-01-10&endDate=2024-01-17
 
 {
-"code": 200,
-"message": "정상적으로 처리되었습니다.",
-"data": [
-{
-"gameId": 1,
-"homeTeam": {
-"teamName": "두산 베어스",
-"voteRatio": 60,
-"id": 5
-},
-"awayTeam": {
-"teamName": "롯데 자이언츠",
-"teamShortName": "롯데",
-"voteRatio": 40,
-"id": 7
-},
-"gameTime": "2024.01.17",
-"voteTeamId": 1
-},
-...
-]
+    "code": 200,
+    "message": "정상적으로 처리되었습니다.",
+    "data": [
+        {
+            "games": [
+                {
+                    "gameId": 1,
+                    "homeTeam": {
+                        "id": 5,
+                        "teamName": "두산 베어스",
+                        "voteRatio": 0
+                    },
+                    "awayTeam": {
+                        "id": 7,
+                        "teamName": "롯데 자이언츠",
+                        "voteRatio": 0
+                    },
+                    "gameDate": "2024.07.01",
+                    "voteTeamId": 7
+                },
+                ...
+            ]
+        },
+        ...
+    ]
 }
 ```
 
