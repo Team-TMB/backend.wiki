@@ -719,7 +719,7 @@ POST /games/daily-reply
 | Filed   | Type   | Description           |
 |---------|--------|-----------------------|
 | replyId | Long   | 댓글 ID (Path Variable) |
-| comment | String | 대댓글 내용                |
+| content| String | 대댓글 내용                |
 
 **Response Parameters**
 
