@@ -710,7 +710,7 @@ POST /games/daily-reply
 }
 ```
 
-### 오늘의 승부예측 대댓글 작성 POST games/daily-reply/{replyId}/sub
+### 오늘의 승부예측 대댓글 작성 POST games/daily-replies/{replyId}/sub
 
 **Request Parameters**
 
@@ -731,7 +731,7 @@ HTTP Result Code가 201 Created일 때 반환하는 정보입니다.
 **성공 예제**
 
 ```json
-POST /games/daily-reply/{
+POST /games/daily-replies/{
   replyId
 }/sub
 
