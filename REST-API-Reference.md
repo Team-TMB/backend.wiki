@@ -1172,7 +1172,7 @@ option1을 선택시 1의 값이 넘어가고 option2 선택시 2의 값이 넘�
 
 
 * 메시지 수신:
-    * 경로: /user/{nickname}/voteRatioResults/{miniGameId}
+    * 경로: /sub/voteRatioResults/{miniGameId}
     * 설명: 미니투표를 완료 한후, 결과값(투표율)이 보여진다.
 
 **Response Payload**
