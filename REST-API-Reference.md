@@ -1045,6 +1045,58 @@ HTTP Result Code가 200 OK일 때 반환하는 정보입니다.
 }
 ```
 
+* 메세지 수신:
+    * 경로: /user/{nickName}/chat/enter
+    * 설명: 사용자가 채팅방에 성공적으로 입장후 미니게임이 존재 할 시, 미니게임 관련 정보를 보내준다. 
+    * 예시 : 사용자가 투표를 하지 않고 들어 왔을 시
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| miniGameId| Long | 미니게임 ID |
+| message | String | 투표 시작 메세지 |
+|  `profile`  | | 사용자 프로필 정보|
+| nickname| String | 사용자 nickname |
+| profileImageUrl | String | 사용자 profileImageUrl |
+| teamName | String | 사용자 teamName |
+|  `miniGames`  | | 투표 내용 |
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용 |
+| option2 | String | 질문 선택 내용 |
+| startedAt| LocalDateTime | 투표 시작일|
+
+**성공 예제**
+```json
+{"miniGameId":315,"message":"투표가 시작되었습니다.","profile":{"nickname":"테스트유저1","profileImageUrl":null,"teamName":"LG 트윈스"},"miniGames":{"question":"오늘 날씨 어때?","option1":"좋아","option2":"별로"},"startedAt":"2024-07-21 15:33:02"}
+```
+* 예시 : 사용자가 투표를 한 후 다시 나갔다 들어왔을 경우(미니게임 투표를 완료한 경우)
+
+**Response Payload**
+| Filed | Type | Description |
+|-----------------|--------|-----------------------|
+| `VoteCreator` |  | 미니투표 생성자 |
+| creatorNickname| String | 미니투표 생성자 nickname |
+|  `creatorOptions`  | | 미니 투표 내용|
+| question | String | 질문 내용 |
+| option1 | String | 질문 선택 내용1 |
+| option2 | String | 질문 선택 내용2 |
+|  `myProfile`  | | 사용자 프로필 정보 |
+| nickname| String | 사용자 nickname |
+| profileImageUrl | String | 사용자 profileImageUrl |
+| teamName | String | 사용자 teamName |
+|  `voteRatio`  | | 투표 결과 (퍼센트율) |
+| option1VoteRatio| Integer| 질문 선택내용1 퍼센트율 |
+| option2VoteRatio| Integer| 질문 선택내용2 퍼센트율 |
+
+
+**성공 예제**
+```json
+{"voteCreator":{"creatorNickname":"테스트유저1","creatorOptions":{"question":"오늘 날씨 어때?","option1":"좋아","option2":"별로"}},"myProfile":{"nickname":"테스트유저2","profileImageUrl":null,"teamName":"SSG 랜더스"},"voteRatio":{"option1VoteRatio":100,"option2VoteRatio":0}}
+```
+
+
+
+
 ### 3. 미니투표 만들기
 
 **채팅방 경로**: ws /chat
